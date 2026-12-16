@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dk6xo67ho5bah"]
+
+[ext_resource type="Script" uid="uid://c85mubf6ffk8s" path="res://pipe.gd" id="1_78010"]
+[ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="1_bepn3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78010"]
+size = Vector2(120, 360)
+
+[node name="Pipe" type="Area2D" unique_id=1657922556]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_78010")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1910399000]
+modulate = Color(0.1477066, 0.58, 0.08119999, 1)
+scale = Vector2(1, 3)
+texture = ExtResource("1_bepn3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1320091530]
+shape = SubResource("RectangleShape2D_78010")
