@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="1_bbx12"]
 [ext_resource type="Script" uid="uid://vyg038l6lceu" path="res://character_body_2d.gd" id="2_b84tk"]
+[ext_resource type="Script" uid="uid://7vfdgiets1vl" path="res://area_2d.gd" id="3_as787"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bbx12"]
 
@@ -14,12 +15,15 @@ normal = Vector2(1, 0)
 normal = Vector2(-1, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b84tk"]
-size = Vector2(129, 130)
+size = Vector2(128, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vqafd"]
+size = Vector2(94, 52)
 
 [node name="Christmas" type="Node2D" unique_id=504964791]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=596890713]
-position = Vector2(190, 512)
+position = Vector2(282, 500)
 script = ExtResource("2_b84tk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1594388900]
@@ -44,8 +48,20 @@ position = Vector2(360, 640)
 shape = SubResource("WorldBoundaryShape2D_as787")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=241033637]
-position = Vector2(117.5, 525)
+position = Vector2(118, 526)
 shape = SubResource("RectangleShape2D_b84tk")
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/CollisionShape2D4" unique_id=734501133]
+texture = ExtResource("1_bbx12")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=83946138]
+position = Vector2(298, 604)
+script = ExtResource("3_as787")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=163052339]
+shape = SubResource("RectangleShape2D_vqafd")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1852479050]
+position = Vector2(5.722046e-06, -2.4795532e-05)
+scale = Vector2(0.73437506, 0.40624988)
 texture = ExtResource("1_bbx12")
