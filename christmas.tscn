@@ -13,6 +13,9 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_as787"]
 normal = Vector2(-1, 0)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b84tk"]
+size = Vector2(129, 130)
+
 [node name="Christmas" type="Node2D" unique_id=504964791]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=596890713]
@@ -39,3 +42,10 @@ shape = SubResource("WorldBoundaryShape2D_b84tk")
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=335550939]
 position = Vector2(360, 640)
 shape = SubResource("WorldBoundaryShape2D_as787")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=241033637]
+position = Vector2(117.5, 525)
+shape = SubResource("RectangleShape2D_b84tk")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/CollisionShape2D4" unique_id=734501133]
+texture = ExtResource("1_bbx12")
