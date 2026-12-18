@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://hq4mq5fr0dhm"]
+
+[ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="1_bbx12"]
+[ext_resource type="Script" uid="uid://vyg038l6lceu" path="res://character_body_2d.gd" id="2_b84tk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bbx12"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_oi3di"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_b84tk"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_as787"]
+normal = Vector2(-1, 0)
+
+[node name="Christmas" type="Node2D" unique_id=504964791]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=596890713]
+position = Vector2(190, 512)
+script = ExtResource("2_b84tk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1594388900]
+shape = SubResource("RectangleShape2D_bbx12")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=192899907]
+scale = Vector2(0.15625, 0.15625)
+texture = ExtResource("1_bbx12")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=15972708]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1798308126]
+position = Vector2(181, 640)
+shape = SubResource("WorldBoundaryShape2D_oi3di")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1976450165]
+position = Vector2(0, 640)
+shape = SubResource("WorldBoundaryShape2D_b84tk")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=335550939]
+position = Vector2(360, 640)
+shape = SubResource("WorldBoundaryShape2D_as787")
