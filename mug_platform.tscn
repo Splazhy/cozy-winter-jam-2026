@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://ddi78ey7n16i"]
 
 [ext_resource type="Script" uid="uid://c76vtauwj0wue" path="res://mug_platform.gd" id="1_u3k1d"]
+[ext_resource type="Texture2D" uid="uid://duopfs3lsui17" path="res://platform.png" id="2_m26od"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tkox0"]
-size = Vector2(56, 76)
+size = Vector2(96, 93)
 
 [node name="MugPlatform" type="Area2D" unique_id=1438665967 groups=["mug_platform"]]
 collision_layer = 8
@@ -13,5 +14,9 @@ monitoring = false
 script = ExtResource("1_u3k1d")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1794278025]
-position = Vector2(0, -28)
+position = Vector2(0, -36.5)
 shape = SubResource("RectangleShape2D_tkox0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1602239754]
+position = Vector2(0, 6.5)
+texture = ExtResource("2_m26od")
