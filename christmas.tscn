@@ -25,16 +25,17 @@ ingredient = &"milk"
 held_items_container = NodePath("../HeldItems")
 
 [node name="MugPlatform" parent="." unique_id=1438665967 instance=ExtResource("6_fwo8h")]
-position = Vector2(335, 910)
+position = Vector2(277, 910)
 
 [node name="MugPlatformCustSlot" parent="." unique_id=603623219 instance=ExtResource("6_fwo8h")]
-position = Vector2(480, 691)
+position = Vector2(470, 778)
+scale = Vector2(1.167, 1)
 
 [node name="MugPlatform2" parent="." unique_id=1557028792 instance=ExtResource("6_fwo8h")]
-position = Vector2(411, 910)
+position = Vector2(378, 910)
 
 [node name="MugPlatform3" parent="." unique_id=402447073 instance=ExtResource("6_fwo8h")]
-position = Vector2(489, 911)
+position = Vector2(479, 910)
 
 [node name="Mugs" type="Node2D" parent="." unique_id=771885564]
 
