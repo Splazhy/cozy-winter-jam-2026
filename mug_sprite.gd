@@ -1,0 +1,82 @@
+@tool
+extends Sprite2D
+
+enum MugDecal {
+	NONE,
+	BAD_COFFEE,
+	BLACK_CAT,
+	BRICK_WALL,
+	CODE,
+	DDPAT,
+	DUMBASS,
+	GIRAFFE,
+	HATSUNE_MIKU,
+	HEART,
+	I_LOVE_COFFEE,
+	POLKADOT_GREEN,
+	POLKADOT_PINK,
+	POLKADOT_RAINBOW,
+	POLKADOT_YELLOW,
+	TOMATO_VINES,
+}
+
+const MUG_DECAL_TO_REGION_POS : Dictionary[MugDecal, Vector2] = {
+	MugDecal.HEART: Vector2i(0, 0),
+	MugDecal.CODE: Vector2i(1, 0),
+	MugDecal.POLKADOT_RAINBOW: Vector2i(2, 0),
+	MugDecal.POLKADOT_PINK: Vector2i(3, 0),
+	MugDecal.POLKADOT_GREEN: Vector2i(0, 1),
+	MugDecal.POLKADOT_YELLOW: Vector2i(1, 1),
+	MugDecal.BLACK_CAT: Vector2i(2, 1),
+	MugDecal.TOMATO_VINES: Vector2i(3, 1),
+	MugDecal.DUMBASS: Vector2i(0, 2),
+	MugDecal.DDPAT: Vector2i(1, 2),
+	MugDecal.GIRAFFE: Vector2i(2, 2),
+	MugDecal.BAD_COFFEE: Vector2i(3, 2),
+	MugDecal.I_LOVE_COFFEE: Vector2i(0, 3),
+	MugDecal.HATSUNE_MIKU: Vector2i(1, 3),
+	MugDecal.BRICK_WALL: Vector2i(2, 3),
+	MugDecal.NONE: Vector2i(3, 3),
+}
+
+const MUG_SPRITE_SIZE = Vector2(76, 70)
+
+@export var decal := MugDecal.NONE:
+	set(value):
+		if value == decal:
+			return
+		decal = value
+		self.region_enabled = true
+		self.region_rect.position = MUG_SPRITE_SIZE * MUG_DECAL_TO_REGION_POS[decal]
+
+enum LiquidType {
+	WATER,
+	MILK,
+	TEA,
+	COCOA,
+	COFFEE,
+}
+
+const LIQUID_TYPE_TO_REGION_POS : Dictionary[LiquidType, Vector2] = {
+	LiquidType.WATER: Vector2(0, 0),
+	LiquidType.MILK: Vector2(0, 1),
+	LiquidType.TEA: Vector2(0, 2),
+	LiquidType.COCOA: Vector2(0, 3),
+	LiquidType.COFFEE: Vector2(0, 4),
+}
+
+const LIQUID_SPRITE_SIZE = Vector2(54, 8)
+
+@export var liquid := LiquidType.WATER:
+	set(value):
+		if value == liquid:
+			return
+		liquid = value
+		$Liquid.region_rect.position = LIQUID_SPRITE_SIZE * LIQUID_TYPE_TO_REGION_POS[liquid]
+
+@export var liquid_fill := 0.0:
+	set(value):
+		if value == liquid_fill:
+			return
+		liquid_fill = clamp(value, 0, 1)
+		$Liquid.offset.y = lerp(50, 0, liquid_fill)
