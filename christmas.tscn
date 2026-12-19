@@ -2,12 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="1_bbx12"]
 [ext_resource type="Script" uid="uid://b7klhqd4t58la" path="res://base.gd" id="1_vqafd"]
-[ext_resource type="Script" uid="uid://vyg038l6lceu" path="res://character_body_2d.gd" id="2_b84tk"]
+[ext_resource type="Script" uid="uid://vyg038l6lceu" path="res://mug.gd" id="2_b84tk"]
 [ext_resource type="Script" uid="uid://7vfdgiets1vl" path="res://area_2d.gd" id="3_as787"]
 [ext_resource type="Script" uid="uid://3g3v6odeitmx" path="res://mug_opening.gd" id="4_4io08"]
 [ext_resource type="Script" uid="uid://wyepifx1rvoy" path="res://draggable.gd" id="5_eh88d"]
 [ext_resource type="Script" uid="uid://bx1xwmbvs0p5t" path="res://ingredient_source.gd" id="5_fwo8h"]
-[ext_resource type="PackedScene" uid="uid://diyybxrjw1yy1" path="res://spoonful.tscn" id="6_4io08"]
+[ext_resource type="PackedScene" uid="uid://diyybxrjw1yy1" path="res://held_ingredient.tscn" id="6_4io08"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bbx12"]
 
