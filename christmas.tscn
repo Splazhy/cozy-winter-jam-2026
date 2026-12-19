@@ -4,8 +4,14 @@
 [ext_resource type="Script" uid="uid://b7klhqd4t58la" path="res://base.gd" id="1_vqafd"]
 [ext_resource type="Script" uid="uid://vyg038l6lceu" path="res://character_body_2d.gd" id="2_b84tk"]
 [ext_resource type="Script" uid="uid://7vfdgiets1vl" path="res://area_2d.gd" id="3_as787"]
+[ext_resource type="Script" uid="uid://3g3v6odeitmx" path="res://mug_opening.gd" id="4_4io08"]
+[ext_resource type="Script" uid="uid://bx1xwmbvs0p5t" path="res://ingredient_source.gd" id="5_fwo8h"]
+[ext_resource type="PackedScene" uid="uid://diyybxrjw1yy1" path="res://spoonful.tscn" id="6_4io08"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bbx12"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eh88d"]
+size = Vector2(22, 4)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_oi3di"]
 
@@ -21,20 +27,33 @@ size = Vector2(128, 128)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vqafd"]
 size = Vector2(94, 52)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_as787"]
+
 [node name="Christmas" type="Node2D" unique_id=504964791]
 script = ExtResource("1_vqafd")
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=596890713]
+[node name="Mug" type="CharacterBody2D" parent="." unique_id=596890713]
 position = Vector2(282, 500)
 input_pickable = true
 script = ExtResource("2_b84tk")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1594388900]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mug" unique_id=1594388900]
 shape = SubResource("RectangleShape2D_bbx12")
 
-[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=192899907]
+[node name="Sprite2D" type="Sprite2D" parent="Mug" unique_id=192899907]
 scale = Vector2(0.15625, 0.15625)
 texture = ExtResource("1_bbx12")
+
+[node name="MugOpening" type="Area2D" parent="Mug" unique_id=1496527679 groups=["mug_opening"]]
+collision_layer = 2
+collision_mask = 0
+input_pickable = false
+monitoring = false
+script = ExtResource("4_4io08")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mug/MugOpening" unique_id=1857366492]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_eh88d")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=15972708]
 
@@ -68,3 +87,23 @@ shape = SubResource("RectangleShape2D_vqafd")
 position = Vector2(5.722046e-06, -2.4795532e-05)
 scale = Vector2(0.73437506, 0.40624988)
 texture = ExtResource("1_bbx12")
+
+[node name="IngredientSource" type="Area2D" parent="." unique_id=1796623345 node_paths=PackedStringArray("held_items_container")]
+position = Vector2(234, 310)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("5_fwo8h")
+item_scene = ExtResource("6_4io08")
+ingredient = &"cocoa"
+held_items_container = NodePath("../HeldItems")
+
+[node name="Sprite2D" type="Sprite2D" parent="IngredientSource" unique_id=1032168981]
+scale = Vector2(0.15625, 0.15625)
+texture = ExtResource("1_bbx12")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IngredientSource" unique_id=1940213814]
+shape = SubResource("RectangleShape2D_as787")
+
+[node name="HeldItems" type="Node2D" parent="." unique_id=490209987]
