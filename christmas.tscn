@@ -1,31 +1,15 @@
 [gd_scene format=3 uid="uid://hq4mq5fr0dhm"]
 
-[ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="1_bbx12"]
 [ext_resource type="Script" uid="uid://b7klhqd4t58la" path="res://base.gd" id="1_vqafd"]
 [ext_resource type="PackedScene" uid="uid://1emxa560vf2k" path="res://mug.tscn" id="2_fwo8h"]
-[ext_resource type="Script" uid="uid://7vfdgiets1vl" path="res://area_2d.gd" id="3_as787"]
 [ext_resource type="PackedScene" uid="uid://co3x3114mn2os" path="res://ingredient_source.tscn" id="5_tkox0"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vqafd"]
-size = Vector2(94, 52)
+[ext_resource type="PackedScene" uid="uid://ddi78ey7n16i" path="res://mug_platform.tscn" id="6_fwo8h"]
 
 [node name="Christmas" type="Node2D" unique_id=504964791]
 script = ExtResource("1_vqafd")
 
 [node name="Mug" parent="." unique_id=144458390 instance=ExtResource("2_fwo8h")]
-position = Vector2(282, 500)
-
-[node name="Area2D" type="Area2D" parent="." unique_id=83946138]
-position = Vector2(298, 604)
-script = ExtResource("3_as787")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=163052339]
-shape = SubResource("RectangleShape2D_vqafd")
-
-[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1852479050]
-position = Vector2(5.722046e-06, -2.4795532e-05)
-scale = Vector2(0.73437506, 0.40624988)
-texture = ExtResource("1_bbx12")
+position = Vector2(361, 364)
 
 [node name="IngredientSource" parent="." unique_id=323125774 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
 position = Vector2(184, 310)
@@ -43,3 +27,9 @@ ingredient = &"milk"
 held_items_container = NodePath("../HeldItems")
 
 [node name="HeldItems" type="Node2D" parent="." unique_id=490209987]
+
+[node name="MugPlatform" parent="." unique_id=1438665967 instance=ExtResource("6_fwo8h")]
+position = Vector2(361, 364)
+
+[node name="MugPlatform2" parent="." unique_id=1557028792 instance=ExtResource("6_fwo8h")]
+position = Vector2(114, 369)

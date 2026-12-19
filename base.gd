@@ -7,6 +7,8 @@ func _ready() -> void:
 	viewport.physics_object_picking_sort = true
 	viewport.physics_object_picking_first_only = true
 
+	$MugPlatform.place($Mug)
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:

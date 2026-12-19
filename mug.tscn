@@ -11,12 +11,16 @@
 size = Vector2(22, 4)
 
 [node name="Mug" type="Area2D" unique_id=1049048519]
+collision_layer = 16
+collision_mask = 8
 script = ExtResource("1_qelyg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2143982788]
+position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_bbx12")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=664047526]
+position = Vector2(0, -9.999999)
 scale = Vector2(0.15625, 0.15625)
 texture = ExtResource("2_iae1n")
 
@@ -28,7 +32,7 @@ monitoring = false
 script = ExtResource("3_q1wmn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MugOpening" unique_id=1376694732]
-position = Vector2(0, -10)
+position = Vector2(0, -20)
 shape = SubResource("RectangleShape2D_eh88d")
 
 [node name="Draggable" type="Node" parent="." unique_id=343924488]

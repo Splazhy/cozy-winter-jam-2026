@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ddi78ey7n16i"]
+
+[ext_resource type="Script" uid="uid://c76vtauwj0wue" path="res://mug_platform.gd" id="1_u3k1d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tkox0"]
+size = Vector2(56, 76)
+
+[node name="MugPlatform" type="Area2D" unique_id=1438665967 groups=["mug_platform"]]
+collision_layer = 8
+collision_mask = 0
+input_pickable = false
+monitoring = false
+script = ExtResource("1_u3k1d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1794278025]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_tkox0")
