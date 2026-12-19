@@ -29,7 +29,7 @@ position = Vector2(282, 500)
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=15972708]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1798308126]
-position = Vector2(181, 640)
+position = Vector2(181, 960)
 shape = SubResource("WorldBoundaryShape2D_oi3di")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1976450165]
@@ -37,7 +37,7 @@ position = Vector2(0, 640)
 shape = SubResource("WorldBoundaryShape2D_b84tk")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=335550939]
-position = Vector2(360, 640)
+position = Vector2(540, 640)
 shape = SubResource("WorldBoundaryShape2D_as787")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=241033637]
