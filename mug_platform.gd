@@ -5,6 +5,7 @@ signal mug_removed(mug: Mug)
 
 var occupant: Mug = null
 
+# mug is nullable, specifying new mug
 func can_accept(_mug: Mug) -> bool:
 	return occupant == null
 
