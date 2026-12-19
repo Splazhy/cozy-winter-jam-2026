@@ -6,17 +6,6 @@
 [ext_resource type="Script" uid="uid://7vfdgiets1vl" path="res://area_2d.gd" id="3_as787"]
 [ext_resource type="PackedScene" uid="uid://co3x3114mn2os" path="res://ingredient_source.tscn" id="5_tkox0"]
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_oi3di"]
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_b84tk"]
-normal = Vector2(1, 0)
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_as787"]
-normal = Vector2(-1, 0)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_b84tk"]
-size = Vector2(128, 128)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vqafd"]
 size = Vector2(94, 52)
 
@@ -25,27 +14,6 @@ script = ExtResource("1_vqafd")
 
 [node name="Mug" parent="." unique_id=144458390 instance=ExtResource("2_fwo8h")]
 position = Vector2(282, 500)
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=15972708]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1798308126]
-position = Vector2(181, 960)
-shape = SubResource("WorldBoundaryShape2D_oi3di")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1976450165]
-position = Vector2(0, 640)
-shape = SubResource("WorldBoundaryShape2D_b84tk")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=335550939]
-position = Vector2(540, 640)
-shape = SubResource("WorldBoundaryShape2D_as787")
-
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=241033637]
-position = Vector2(118, 526)
-shape = SubResource("RectangleShape2D_b84tk")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/CollisionShape2D4" unique_id=734501133]
-texture = ExtResource("1_bbx12")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=83946138]
 position = Vector2(298, 604)

@@ -1,8 +1,7 @@
-extends CharacterBody2D
+extends Area2D
 
 @onready var draggable: Draggable = $Draggable
 
-func _physics_process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if draggable.dragging:
-		self.velocity = (draggable.get_target_position() - self.global_position) / delta
-		move_and_slide()
+		global_position = draggable.get_target_position()

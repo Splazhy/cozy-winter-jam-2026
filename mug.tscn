@@ -10,8 +10,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eh88d"]
 size = Vector2(22, 4)
 
-[node name="Mug" type="CharacterBody2D" unique_id=144458390]
-input_pickable = true
+[node name="Mug" type="Area2D" unique_id=1049048519]
 script = ExtResource("1_qelyg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2143982788]
