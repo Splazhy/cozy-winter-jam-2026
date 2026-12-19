@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://b4u1kff8lggq7"]
-
-[ext_resource type="Script" uid="uid://6lksy6rdsdhi" path="res://pipe_spawner.gd" id="1_w58sr"]
-
-[node name="PipeSpawner" type="Node2D" unique_id=1568553111]
-script = ExtResource("1_w58sr")
-
-[node name="Bottom" type="Marker2D" parent="." unique_id=1955874491]
