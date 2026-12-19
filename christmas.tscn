@@ -4,8 +4,7 @@
 [ext_resource type="Script" uid="uid://b7klhqd4t58la" path="res://base.gd" id="1_vqafd"]
 [ext_resource type="PackedScene" uid="uid://1emxa560vf2k" path="res://mug.tscn" id="2_fwo8h"]
 [ext_resource type="Script" uid="uid://7vfdgiets1vl" path="res://area_2d.gd" id="3_as787"]
-[ext_resource type="Script" uid="uid://bx1xwmbvs0p5t" path="res://ingredient_source.gd" id="5_fwo8h"]
-[ext_resource type="PackedScene" uid="uid://diyybxrjw1yy1" path="res://held_ingredient.tscn" id="6_4io08"]
+[ext_resource type="PackedScene" uid="uid://co3x3114mn2os" path="res://ingredient_source.tscn" id="5_tkox0"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_oi3di"]
 
@@ -20,8 +19,6 @@ size = Vector2(128, 128)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vqafd"]
 size = Vector2(94, 52)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_as787"]
 
 [node name="Christmas" type="Node2D" unique_id=504964791]
 script = ExtResource("1_vqafd")
@@ -62,22 +59,19 @@ position = Vector2(5.722046e-06, -2.4795532e-05)
 scale = Vector2(0.73437506, 0.40624988)
 texture = ExtResource("1_bbx12")
 
-[node name="IngredientSource" type="Area2D" parent="." unique_id=1796623345 node_paths=PackedStringArray("held_items_container")]
-position = Vector2(234, 310)
-collision_layer = 4
-collision_mask = 0
-monitoring = false
-monitorable = false
-script = ExtResource("5_fwo8h")
-item_scene = ExtResource("6_4io08")
+[node name="IngredientSource" parent="." unique_id=323125774 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
+position = Vector2(184, 310)
 ingredient = &"cocoa"
 held_items_container = NodePath("../HeldItems")
 
-[node name="Sprite2D" type="Sprite2D" parent="IngredientSource" unique_id=1032168981]
-scale = Vector2(0.15625, 0.15625)
-texture = ExtResource("1_bbx12")
+[node name="IngredientSource2" parent="." unique_id=1037288628 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
+position = Vector2(43, 306)
+ingredient = &"sugar"
+held_items_container = NodePath("../HeldItems")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="IngredientSource" unique_id=1940213814]
-shape = SubResource("RectangleShape2D_as787")
+[node name="IngredientSource3" parent="." unique_id=684295428 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
+position = Vector2(287, 198)
+ingredient = &"milk"
+held_items_container = NodePath("../HeldItems")
 
 [node name="HeldItems" type="Node2D" parent="." unique_id=490209987]

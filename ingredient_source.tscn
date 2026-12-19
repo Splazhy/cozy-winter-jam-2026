@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://co3x3114mn2os"]
+
+[ext_resource type="Script" uid="uid://bx1xwmbvs0p5t" path="res://ingredient_source.gd" id="1_h5tw4"]
+[ext_resource type="PackedScene" uid="uid://diyybxrjw1yy1" path="res://held_ingredient.tscn" id="2_o3gja"]
+[ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="3_1bxfc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_as787"]
+resource_local_to_scene = true
+
+[node name="IngredientSource" type="Area2D" unique_id=323125774]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("1_h5tw4")
+item_scene = ExtResource("2_o3gja")
+texture = ExtResource("3_1bxfc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=658808470]
+texture = ExtResource("3_1bxfc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1282425532]
+shape = SubResource("RectangleShape2D_as787")
