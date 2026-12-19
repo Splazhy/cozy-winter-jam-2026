@@ -3,18 +3,22 @@ class_name Mug extends Area2D
 @onready var draggable: Draggable = $Draggable
 var platform: MugPlatform
 
-@onready var target_position: Vector2 = global_position
+@onready var visuals: Node2D = $Visuals
 
 func _ready() -> void:
 	draggable.drag_ended.connect(_on_drag_ended)
 
 func _process(delta: float) -> void:
+	var last_gpos = global_position
 	if draggable.dragging:
-		target_position = draggable.get_target_position()
+		global_position = draggable.get_target_position()
 	elif platform:
-		target_position = platform.global_position
+		global_position = platform.global_position
 	
-	global_position = lerp(target_position, global_position, pow(0.0000001, delta))
+	var diff = global_position - last_gpos
+
+	visuals.global_position = visuals.global_position - diff
+	visuals.global_position = lerp(global_position, visuals.global_position, pow(0.0000001, delta))
 
 
 func _on_drag_ended():

@@ -19,8 +19,10 @@ script = ExtResource("1_qelyg")
 position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_bbx12")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=664047526]
-position = Vector2(0, -9.999999)
+[node name="Visuals" type="Node2D" parent="." unique_id=782722451]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals" unique_id=664047526]
+position = Vector2(0, -10)
 scale = Vector2(0.15625, 0.15625)
 texture = ExtResource("2_iae1n")
 
