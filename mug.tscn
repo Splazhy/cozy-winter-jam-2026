@@ -6,9 +6,10 @@
 [ext_resource type="Script" uid="uid://wyepifx1rvoy" path="res://draggable.gd" id="4_5yajl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bbx12"]
+size = Vector2(84, 78)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eh88d"]
-size = Vector2(22, 4)
+size = Vector2(74, 48)
 
 [node name="Mug" type="Area2D" unique_id=1049048519]
 collision_layer = 16
@@ -16,12 +17,13 @@ collision_mask = 8
 script = ExtResource("1_qelyg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2143982788]
-position = Vector2(0, -10)
+position = Vector2(7, -29)
 shape = SubResource("RectangleShape2D_bbx12")
 
 [node name="Visuals" type="Node2D" parent="." unique_id=782722451]
 
 [node name="MugSprite" parent="Visuals" unique_id=1670222459 instance=ExtResource("2_qelyg")]
+position = Vector2(0, -24)
 
 [node name="MugOpening" type="Area2D" parent="." unique_id=1555606549 groups=["mug_opening"]]
 collision_layer = 2
@@ -31,7 +33,7 @@ monitoring = false
 script = ExtResource("3_q1wmn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MugOpening" unique_id=1376694732]
-position = Vector2(0, -20)
+position = Vector2(0, -70)
 shape = SubResource("RectangleShape2D_eh88d")
 
 [node name="Draggable" type="Node" parent="." unique_id=343924488]
