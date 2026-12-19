@@ -23,6 +23,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _on_input_event(viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
-	if event.is_pressed():
-		dragging = true
-		viewport.set_input_as_handled()
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			dragging = true
+			viewport.set_input_as_handled()
