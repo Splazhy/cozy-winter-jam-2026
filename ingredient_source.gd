@@ -6,9 +6,9 @@ extends Area2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	self.connect("input_event", self.input_event)
+	input_event.connect(_on_input_event)
 
-func input_event(viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
+func _on_input_event(viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			var spoon = item_scene.instantiate()
