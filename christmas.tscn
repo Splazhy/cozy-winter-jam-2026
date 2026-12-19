@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://vyg038l6lceu" path="res://character_body_2d.gd" id="2_b84tk"]
 [ext_resource type="Script" uid="uid://7vfdgiets1vl" path="res://area_2d.gd" id="3_as787"]
 [ext_resource type="Script" uid="uid://3g3v6odeitmx" path="res://mug_opening.gd" id="4_4io08"]
+[ext_resource type="Script" uid="uid://wyepifx1rvoy" path="res://draggable.gd" id="5_eh88d"]
 [ext_resource type="Script" uid="uid://bx1xwmbvs0p5t" path="res://ingredient_source.gd" id="5_fwo8h"]
 [ext_resource type="PackedScene" uid="uid://diyybxrjw1yy1" path="res://spoonful.tscn" id="6_4io08"]
 
@@ -54,6 +55,10 @@ script = ExtResource("4_4io08")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Mug/MugOpening" unique_id=1857366492]
 position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_eh88d")
+
+[node name="Draggable" type="Node" parent="Mug" unique_id=748432453]
+script = ExtResource("5_eh88d")
+metadata/_custom_type_script = "uid://wyepifx1rvoy"
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=15972708]
 
