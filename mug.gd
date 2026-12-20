@@ -275,7 +275,8 @@ func status_text() -> String:
 	if milk_splashes:
 		mug_text_parts.append(str("+", milk_splashes, " milk"))
 	
-	if mug_text_parts.size() == 0:
+	var is_empty = mug_text_parts.size() == 0
+	if is_empty:
 		mug_text_parts.append("empty")
 
 	lines.append("Mug: " + ", ".join(mug_text_parts))
@@ -289,8 +290,10 @@ func status_text() -> String:
 		blocker_states_parts.append("Too bitter")
 	if not order.milk_splash and 0 < milk_splashes:
 		blocker_states_parts.append("Too milky")
-	if not drink_type_matches_order() and get_current_route() != "none":
+	if not drink_type_matches_order() and (get_current_route() != "none" or (order.drink == "coffee" and filled != "none")):
 		blocker_states_parts.append("Wrong drink")
+	if platform and platform.is_customer_slot and not matches_order() and not is_empty and blocker_states_parts.size() == 0:
+		blocker_states_parts.append("Incomplete order")
 	lines.append(", ".join(blocker_states_parts))
 
 	var passer_status := ""
@@ -306,9 +309,9 @@ func status_text() -> String:
 	return "\n".join(lines)
 
 func drink_type_matches_order() -> bool:
-	return get_current_route() == order.drink or (
+	return (get_current_route() == order.drink or (
 		order.drink == "water" and get_current_route() == "none"
-	)
+	)) and ((filled == "none" or filled == "coffee") if order.drink == "coffee" else true)
 
 func matches_order() -> bool:
 	if not drink_type_matches_order():
