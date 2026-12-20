@@ -45,6 +45,7 @@ func clear():
 	tea_steeped = false
 	tea_bitter = false
 	tea_steep_time = 0.0
+	mug_sprite.liquid = MugSprite.LiquidType.WATER
 
 signal fill_finished
 signal contents_changed
@@ -274,6 +275,15 @@ func start_pour(ingredient: StringName) -> float:
 	var fills := ingredient != "milk" or not milk_would_splash()
 	var target_fill_level := 1.0 if filled != "none" or fills else 0.1
 
+	if fills:
+		match ingredient:
+			"coffee":
+				sprite.liquid = MugSprite.LiquidType.COFFEE
+			"milk":
+				sprite.liquid = MugSprite.LiquidType.MILK
+			_:
+				pass
+
 	filling = ingredient
 	draggable.enabled = false
 	contents_changed.emit()
@@ -359,6 +369,8 @@ func can_stir() -> bool:
 func stir() -> bool:
 	if not can_stir():
 		return false
+	if get_current_route() == "cocoa":
+		sprite.liquid = MugSprite.LiquidType.COCOA
 	needs_stir = false
 	contents_changed.emit()
 	return true
