@@ -54,7 +54,7 @@ func _process(delta: float) -> void:
 		if 0 < (rotation - swing_target) * _curr_swing_dir:
 			_last_swing_max_rot = rotation
 			_curr_swing_dir = - _curr_swing_dir
-			Sfx.play("clink")
+			Sfx.play("stir")
 			_reversals += 1
 			print("stir reversal")
 			if reversals_needed <= _reversals:
