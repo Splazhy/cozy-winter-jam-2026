@@ -26,6 +26,11 @@ position = Vector2(287, 198)
 ingredient = &"teabag"
 held_items_container = NodePath("../HeldItems")
 
+[node name="IngredientSource4" parent="." unique_id=1905430541 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
+position = Vector2(430, 195)
+ingredient = &"stirstraw"
+held_items_container = NodePath("../HeldItems")
+
 [node name="MugPlatform" parent="." unique_id=1438665967 instance=ExtResource("6_fwo8h")]
 position = Vector2(277, 910)
 
@@ -67,3 +72,54 @@ offset_top = 368.0
 offset_right = 331.0
 offset_bottom = 391.0
 script = ExtResource("7_eh88d")
+
+[node name="DevLabels" type="Node2D" parent="." unique_id=969278903]
+
+[node name="Label" type="Label" parent="DevLabels" unique_id=382166485]
+offset_left = 446.0
+offset_top = 663.0
+offset_right = 486.0
+offset_bottom = 686.0
+text = "cust"
+
+[node name="Label2" type="Label" parent="DevLabels" unique_id=1608202139]
+offset_left = 41.0
+offset_top = 448.0
+offset_right = 86.0
+offset_bottom = 471.0
+text = "water"
+
+[node name="Label3" type="Label" parent="DevLabels" unique_id=762165349]
+offset_left = 185.0
+offset_top = 447.0
+offset_right = 225.0
+offset_bottom = 470.0
+text = "milk"
+
+[node name="Label4" type="Label" parent="DevLabels" unique_id=1193795015]
+offset_left = 20.0
+offset_top = 216.0
+offset_right = 64.0
+offset_bottom = 239.0
+text = "sugar"
+
+[node name="Label5" type="Label" parent="DevLabels" unique_id=2115436054]
+offset_left = 157.0
+offset_top = 225.0
+offset_right = 202.0
+offset_bottom = 248.0
+text = "cocoa"
+
+[node name="Label6" type="Label" parent="DevLabels" unique_id=64790489]
+offset_left = 256.0
+offset_top = 110.0
+offset_right = 309.0
+offset_bottom = 133.0
+text = "teabag"
+
+[node name="Label7" type="Label" parent="DevLabels" unique_id=1985860668]
+offset_left = 411.0
+offset_top = 106.0
+offset_right = 464.0
+offset_bottom = 129.0
+text = "stirstraw"
