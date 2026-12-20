@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bn7jcpm7wjb47" path="res://spigot.png" id="4_u2305"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eg718"]
-size = Vector2(32, 52)
+size = Vector2(70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u2305"]
 atlas = ExtResource("4_u2305")
