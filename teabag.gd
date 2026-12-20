@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 	var sprite_t_pos = sprite_orig_pos
 	if grabbable.dragging:
 		var drag_distance_up = - (get_global_mouse_position().y - mouse_start_pos.y)
-		sprite_t_pos.y -= drag_distance_up
+		sprite_t_pos.y -= maxf(0.0, drag_distance_up)
 		if drag_threshold < drag_distance_up and mug.remove_teabag():
 			var held: HeldIngredient = item_scene.instantiate()
 			held.ingredient = "used_teabag"
