@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://b7klhqd4t58la" path="res://base.gd" id="1_vqafd"]
 [ext_resource type="PackedScene" uid="uid://1emxa560vf2k" path="res://mug.tscn" id="2_fwo8h"]
+[ext_resource type="Texture2D" uid="uid://caqxyqfqt6bt8" path="res://cocoa_shelf.png" id="3_coimm"]
+[ext_resource type="Texture2D" uid="uid://c7oodux5m8kaa" path="res://tea_shelf.png" id="3_y3cke"]
 [ext_resource type="PackedScene" uid="uid://cg5klt5x54ftn" path="res://dispenser.tscn" id="4_fwo8h"]
+[ext_resource type="Texture2D" uid="uid://bqfauyj0yhftc" path="res://sugar_shelf.png" id="4_ikygu"]
 [ext_resource type="Texture2D" uid="uid://b2ns8mqxduc0a" path="res://water_dispenser.png" id="5_eg718"]
 [ext_resource type="PackedScene" uid="uid://co3x3114mn2os" path="res://ingredient_source.tscn" id="5_tkox0"]
 [ext_resource type="PackedScene" uid="uid://ddi78ey7n16i" path="res://mug_platform.tscn" id="6_fwo8h"]
@@ -17,16 +20,19 @@ script = ExtResource("1_vqafd")
 position = Vector2(184, 310)
 ingredient = &"cocoa"
 held_items_container = NodePath("../HeldItems")
+texture = ExtResource("3_coimm")
 
 [node name="IngredientSource2" parent="." unique_id=1037288628 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
 position = Vector2(43, 306)
 ingredient = &"sugar"
 held_items_container = NodePath("../HeldItems")
+texture = ExtResource("4_ikygu")
 
 [node name="IngredientSource3" parent="." unique_id=684295428 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
 position = Vector2(287, 198)
 ingredient = &"teabag"
 held_items_container = NodePath("../HeldItems")
+texture = ExtResource("3_y3cke")
 
 [node name="MugPlatform" parent="." unique_id=1438665967 instance=ExtResource("6_fwo8h")]
 position = Vector2(277, 910)
