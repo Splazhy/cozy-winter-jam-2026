@@ -16,7 +16,7 @@ var min_swing := deg_to_rad(min_swing_deg)
 @export var enabled := true:
 	set(value):
 		enabled = value
-		input_pickable = value
+		input_pickable = value and mug != null and mug.can_stir()
 		visible = value
 
 var _last_swing_max_rot: float
@@ -33,10 +33,14 @@ func _ready() -> void:
 	draggable.drag_started.connect(_on_drag_started)
 	# draggable.drag_ended.connect(_on_drag_ended)
 	enabled = enabled
+	mug.contents_changed.connect(func():
+		input_pickable = enabled and mug.can_stir()
+	)
 	min_swing_deg = min_swing_deg
 
 func _on_drag_started():
-	reset_swings()
+	if mug.can_stir():
+		reset_swings()
 
 # func _on_drag_ended():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -65,9 +69,6 @@ func _process(delta: float) -> void:
 	var diff = rotation - last_rot
 	sprite.rotation = sprite.rotation - diff
 	sprite.rotation = lerpf(0.0, sprite.rotation, pow(1e-7, delta))
-
-
-	pass
 
 
 func adjust_z_order(fake_depth: bool):

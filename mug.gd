@@ -174,8 +174,8 @@ func status_text() -> String:
 	else:
 		if has_cocoa:
 			mug_text_parts.append("cocoa")
-		elif tea_steeped:
-			mug_text_parts.append("teabag")
+	if has_teabag:
+		mug_text_parts.append("teabag")
 
 	if sugar:
 		mug_text_parts.append(str(sugar, " sugar"))
@@ -237,6 +237,7 @@ func start_pour(ingredient: StringName) -> float:
 
 	filling = ingredient
 	draggable.enabled = false
+	contents_changed.emit()
 	var t := create_tween()
 	t.tween_property(mug_sprite, "liquid_fill", target_fill_level, 1.0)
 	t.tween_callback(_on_pour_finish)
@@ -313,8 +314,14 @@ func accept(ingredient: StringName) -> bool:
 	contents_changed.emit()
 	return true
 
+func can_stir() -> bool:
+	return not has_teabag and filling == "none" and filled != "none"
+
 func stir() -> bool:
+	if not can_stir():
+		return false
 	needs_stir = false
+	contents_changed.emit()
 	return true
 
 func leave(to: Vector2):
