@@ -66,6 +66,9 @@ func request_pickup() -> bool:
 	if not cust_slot.occupant.matches_order():
 		return false
 	
+	if cust_slot.occupant.draggable.dragging:
+		return false
+	
 	cust_slot.occupant.leave(customer_mug_pos.global_position)
 
 	return true

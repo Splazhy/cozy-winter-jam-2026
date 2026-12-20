@@ -33,6 +33,7 @@ func clear():
 
 
 signal fill_finished
+signal contents_changed
 
 @onready var visuals: Node2D = $Visuals
 @onready var sprite: MugSprite = %MugSprite
@@ -64,7 +65,7 @@ func _process(delta: float) -> void:
 	var last_gpos = global_position
 	if draggable.dragging:
 		global_position = draggable.get_target_position()
-	elif leave_pos:
+	elif leave_pos != null:
 		global_position = leave_pos
 	elif platform:
 		global_position = platform.global_position
@@ -193,11 +194,14 @@ func matches_order() -> bool:
 	
 	return true
 
+func milk_would_splash():
+	return not (filled == "none" and get_current_route() == "none")
+
 func fill_amt_for(ingredient: StringName) -> float:
 	if not can_accept(ingredient):
 		return 0
 
-	if filled != "none" and ingredient == "milk":
+	if milk_would_splash() and ingredient == "milk":
 		return 0.1
 	else:
 		return 1
@@ -261,7 +265,7 @@ func accept(ingredient: StringName) -> bool:
 
 	match ingredient:
 		"milk":
-			if filled == "none":
+			if not milk_would_splash():
 				filled = "milk"
 			else:
 				milk_splashes += 1
