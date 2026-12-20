@@ -1,5 +1,6 @@
 class_name Order extends RefCounted
 
+var id: int = 1
 # "cocoa" | "tea" | "coffee" | "milk" | "water"
 var drink: StringName = "cocoa"
 # 0 | 1 | 2
@@ -13,7 +14,7 @@ static var valid_drinks_weights = PackedFloat32Array([1, 1, 1, 0.2, 0.2])
 static func new_random() -> Order:
     var order = Order.new()
 
-    order.drink = valid_drinks[rng.rand_weighted(valid_drinks_weights)]
+    order.drink = valid_drinks[4]
     if order.drink == "water":
         order.sugar = 0
         order.milk_splash = false

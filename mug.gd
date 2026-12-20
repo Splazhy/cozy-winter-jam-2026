@@ -6,6 +6,7 @@ static var last_hovered: Mug = null
 @onready var mug_sprite: MugSprite = $Visuals/MugSprite
 var platform: MugPlatform
 var order: Order
+var leave_pos = null
 
 # "water" | "milk" | "none" | "coffee"
 var filled: StringName = "none"
@@ -63,13 +64,16 @@ func _process(delta: float) -> void:
 	var last_gpos = global_position
 	if draggable.dragging:
 		global_position = draggable.get_target_position()
+	elif leave_pos:
+		global_position = leave_pos
 	elif platform:
 		global_position = platform.global_position
 	
 	var diff = global_position - last_gpos
 
+	var lerp_pow_base = 0.0000001 if not leave_pos else 0.0001
 	visuals.global_position = visuals.global_position - diff
-	visuals.global_position = lerp(global_position, visuals.global_position, pow(0.0000001, delta))
+	visuals.global_position = lerp(global_position, visuals.global_position, pow(lerp_pow_base, delta))
 
 
 func _on_drag_ended():
@@ -135,7 +139,7 @@ func print_mug_state():
 func status_text() -> String:
 	var lines: PackedStringArray = []
 
-	var order_text: String = "Order: " + order.drink
+	var order_text: String = "Order #" + str(order.id) + ": " + order.drink
 	if order.drink != "water":
 		order_text += ", "
 		order_text += str(order.sugar) if order.sugar else "no"
@@ -174,6 +178,20 @@ func status_text() -> String:
 	lines.append(", ".join(blocker_states_parts))
 
 	return "\n".join(lines)
+
+func matches_order() -> bool:
+	if not (get_current_route() == order.drink or (
+		order.drink == "water" and get_current_route() == "none"
+	)):
+		return false
+	if filled == "none" or needs_stir or has_teabag or tea_bitter:
+		return false
+	if sugar != order.sugar:
+		return false
+	if (0 < milk_splashes) != order.milk_splash:
+		return false
+	
+	return true
 
 func fill_amt_for(ingredient: StringName) -> float:
 	if not can_accept(ingredient):
@@ -270,3 +288,13 @@ func accept(ingredient: StringName) -> bool:
 
 	print_mug_state()
 	return true
+
+func leave(to: Vector2):
+	leave_pos = to
+	draggable.enabled = false
+	var t := create_tween()
+	t.tween_property(visuals, "modulate:a", 0.0, 0.3)
+	t.tween_callback(func():
+		platform.remove()
+		queue_free()
+	)
