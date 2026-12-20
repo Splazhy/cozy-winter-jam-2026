@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://b5h5ky3dmlli2" path="res://milk_dispenser.png" id="6_y3cke"]
 [ext_resource type="Script" uid="uid://dhtodsen22v17" path="res://cust_manager.gd" id="7_4io08"]
 [ext_resource type="Script" uid="uid://gk7bq4mjgmdi" path="res://screen_text.gd" id="7_eh88d"]
+[ext_resource type="Texture2D" uid="uid://bya8us0727jhs" path="res://water_stream.png" id="10_4xup4"]
+[ext_resource type="Texture2D" uid="uid://4hmcvnhja0n2" path="res://milk_stream.png" id="11_xoxr7"]
 [ext_resource type="Texture2D" uid="uid://cj0s3px0s3cyu" path="res://big_ass_screen.png" id="13_77t6c"]
 [ext_resource type="AudioStream" uid="uid://cxnsqw2rlqr77" path="res://music_base.ogg" id="14_6b8bt"]
 [ext_resource type="Shader" uid="uid://djrbfk6jq236p" path="res://texture_scroll.gdshader" id="15_6b8bt"]
@@ -83,6 +85,11 @@ ingredient = &"water"
 texture = ExtResource("5_eg718")
 offset = Vector2(0, -24)
 
+[node name="Stream" parent="WaterDispenser" index="2" unique_id=1678986592]
+position = Vector2(0, -68.00003)
+scale = Vector2(1, 1)
+texture = ExtResource("10_4xup4")
+
 [node name="MilkDispenser" parent="." unique_id=1057997630 instance=ExtResource("4_fwo8h")]
 position = Vector2(198, 688)
 ingredient = &"milk"
@@ -90,6 +97,11 @@ ingredient = &"milk"
 [node name="Body" parent="MilkDispenser" index="0" unique_id=2066257116]
 texture = ExtResource("6_y3cke")
 offset = Vector2(0, -7.5)
+
+[node name="Stream" parent="MilkDispenser" index="2" unique_id=1678986592]
+position = Vector2(0, -75)
+scale = Vector2(1, 1)
+texture = ExtResource("11_xoxr7")
 
 [node name="Mugs" type="Node2D" parent="." unique_id=771885564]
 z_index = 1
