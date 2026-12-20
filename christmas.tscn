@@ -25,6 +25,13 @@
 [ext_resource type="AudioStream" uid="uid://8ep0n7ihqoru" path="res://music_jolly.ogg" id="16_lpqwb"]
 [ext_resource type="Script" uid="uid://661oodgh12wo" path="res://background_music.gd" id="17_fd3k8"]
 
+[sub_resource type="Gradient" id="Gradient_yokma"]
+offsets = PackedFloat32Array(0.25777778, 1)
+colors = PackedColorArray(0.101960786, 0.09803922, 0.19607843, 1, 0.14932306, 0.14391863, 0.27902907, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rbfcg"]
+gradient = SubResource("Gradient_yokma")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h5tw4"]
 resource_local_to_scene = true
 size = Vector2(87, 81.5)
@@ -60,6 +67,12 @@ stream_2/volume = -60.0
 
 [node name="Christmas" type="Node2D" unique_id=504964791]
 script = ExtResource("1_vqafd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2147145628]
+position = Vector2(270.02106, 480.0223)
+rotation = -1.5707964
+scale = Vector2(3.7499785, 540.00446)
+texture = SubResource("GradientTexture1D_rbfcg")
 
 [node name="Shelves" type="Node2D" parent="." unique_id=66288158]
 
