@@ -1,5 +1,6 @@
 extends Area2D
 
+@onready var parent_mug: Mug = $".."
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,5 +12,4 @@ func _process(_delta: float) -> void:
 	pass
 
 func accept(ingredient: StringName) -> bool:
-	print("accepted ingredient:", ingredient)
-	return false
+	return parent_mug.accept(ingredient)
