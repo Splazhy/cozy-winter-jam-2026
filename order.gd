@@ -14,7 +14,7 @@ static var valid_drinks_weights = PackedFloat32Array([1, 1, 1, 0.2, 0.2])
 static func new_random() -> Order:
     var order = Order.new()
 
-    order.drink = valid_drinks[4]
+    order.drink = valid_drinks[rng.rand_weighted(valid_drinks_weights)]
     if order.drink == "water":
         order.sugar = 0
         order.milk_splash = false
