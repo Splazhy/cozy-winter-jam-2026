@@ -8,4 +8,5 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	text = Mug.last_hovered.status_text() if is_instance_valid(Mug.last_hovered) else ""
+	if is_instance_valid(Mug.last_hovered):
+		text = Mug.last_hovered.status_text()
