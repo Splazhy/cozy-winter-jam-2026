@@ -3,7 +3,6 @@ extends Area2D
 @export var item_scene: PackedScene
 @export var ingredient: StringName
 @export var held_items_container: Node2D
-@export var texture: Texture2D
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
@@ -12,9 +11,9 @@ extends Area2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	input_event.connect(_on_input_event)
-	sprite.texture = texture
-
-	collision_shape.shape.size = sprite.get_rect().size * sprite.scale + Vector2(30, 30)
+	collision_shape.shape.size = sprite.get_rect().size * sprite.scale
+	self.mouse_entered.connect(func(): CursorSwitcher.append(Input.CURSOR_CAN_DROP, CursorSwitcher.CursorPrecedence.Hovering))
+	self.mouse_exited.connect(func(): CursorSwitcher.pop(CursorSwitcher.CursorPrecedence.Hovering))
 
 func _on_input_event(viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:

@@ -249,7 +249,7 @@ func status_text() -> String:
 	if filled != "none":
 		if filled == "water":
 			if has_cocoa:
-				mug_text_parts.append("hot choco")
+				mug_text_parts.append("cocoa")
 			elif tea_steeped:
 				mug_text_parts.append("tea")
 			else:
@@ -389,6 +389,7 @@ func accept(ingredient: StringName) -> bool:
 			filled = "coffee"
 		"cocoa":
 			has_cocoa = true
+			Sfx.play(&"powder")
 		"sugar":
 			sugar += 1
 			Sfx.play(&"sugar", 10)

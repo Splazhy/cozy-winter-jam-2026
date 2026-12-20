@@ -14,7 +14,6 @@ monitoring = false
 monitorable = false
 script = ExtResource("1_h5tw4")
 item_scene = ExtResource("2_o3gja")
-texture = ExtResource("3_1bxfc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=658808470]
 texture = ExtResource("3_1bxfc")
