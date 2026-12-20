@@ -98,3 +98,7 @@ func adjust_z_order(fake_depth: bool):
 		self.z_index = 5
 		$Liquid.z_index = 4
 		$Back.z_index = 3
+
+func clear():
+	liquid = MugSprite.LiquidType.WATER
+	liquid_fill = 0.0

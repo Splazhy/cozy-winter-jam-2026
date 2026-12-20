@@ -7,6 +7,11 @@ static var last_hovered: Mug = null
 @onready var visuals: Node2D = $Visuals
 @onready var sprite: MugSprite = %MugSprite
 @onready var straw: Straw = %Straw
+@onready var progressbar: ProgressBar = %ProgressBar
+
+const TEA_STEEP_MIN_TIME := 4.0
+const TEA_STEEP_MAX_TIME := 10.0
+
 var platform: MugPlatform
 var order: Order
 var leave_pos = null
@@ -26,6 +31,7 @@ var has_stirstraw := false:
 var has_teabag := false
 var tea_steeped := false
 var tea_bitter := false # requires tea_steeped == true
+var tea_steep_time := 0.0
 
 func clear():
 	filled = "none"
@@ -37,7 +43,9 @@ func clear():
 	has_stirstraw = false
 	has_teabag = false
 	tea_steeped = false
-
+	tea_bitter = false
+	tea_steep_time = 0.0
+	mug_sprite.clear()
 
 signal fill_finished
 signal contents_changed
@@ -65,13 +73,48 @@ func _ready() -> void:
 		sprite.adjust_z_order(true)
 		straw.adjust_z_order(true)
 		)
+	draggable.drag_started.connect(func(): 
+		Sfx.play("grab")
+		)
 	mouse_entered.connect(func(): Mug.last_hovered = self)
 	tree_exited.connect(func():
 		if Mug.last_hovered == self:
 			Mug.last_hovered = null
 	)
 
+func _update_progress_bar():
+	progressbar.visible = false
+	progressbar.self_modulate = Color8(255, 255, 255)
+	if _is_steeping_tea():
+		if tea_steep_time < TEA_STEEP_MIN_TIME:
+			progressbar.value = tea_steep_time / TEA_STEEP_MIN_TIME
+			progressbar.visible = true
+		elif tea_steep_time < TEA_STEEP_MAX_TIME:
+			progressbar.value = (TEA_STEEP_MAX_TIME - tea_steep_time) / (TEA_STEEP_MAX_TIME - TEA_STEEP_MIN_TIME)
+			progressbar.visible = true
+			progressbar.self_modulate = Color8(0, 255, 0)
+	elif tea_bitter:
+		progressbar.visible = true
+		progressbar.value = 0
+		progressbar.self_modulate = Color8(255, 0, 0)
+
+
+func _is_steeping_tea() -> bool:
+	return has_teabag and filled == "water" and filling == "none" and not tea_bitter
+
 func _process(delta: float) -> void:
+	if _is_steeping_tea():
+		tea_steep_time += delta
+		if TEA_STEEP_MIN_TIME < tea_steep_time and not tea_steeped:
+			tea_steeped = true
+			sprite.liquid = MugSprite.LiquidType.TEA
+			contents_changed.emit()
+		if TEA_STEEP_MAX_TIME < tea_steep_time and not tea_bitter:
+			tea_bitter = true
+			contents_changed.emit()
+
+	_update_progress_bar()
+
 	var last_gpos = global_position
 	if draggable.dragging:
 		global_position = draggable.get_target_position()
@@ -235,6 +278,15 @@ func start_pour(ingredient: StringName) -> float:
 	var fills := ingredient != "milk" or not milk_would_splash()
 	var target_fill_level := 1.0 if filled != "none" or fills else 0.1
 
+	if fills:
+		match ingredient:
+			"coffee":
+				sprite.liquid = MugSprite.LiquidType.COFFEE
+			"milk":
+				sprite.liquid = MugSprite.LiquidType.MILK
+			_:
+				pass
+
 	filling = ingredient
 	draggable.enabled = false
 	contents_changed.emit()
@@ -297,10 +349,12 @@ func accept(ingredient: StringName) -> bool:
 			has_cocoa = true
 		"sugar":
 			sugar += 1
+			Sfx.play(&"sugar")
 		"stirstraw":
 			has_stirstraw = true
 		"teabag":
 			has_teabag = true
+			Sfx.play(&"teabag")
 
 	var ing_types_after = stirrable_ingredient_types()
 	var ing_count_after = stirrable_ingredient_count()
@@ -320,6 +374,8 @@ func can_stir() -> bool:
 func stir() -> bool:
 	if not can_stir():
 		return false
+	if get_current_route() == "cocoa":
+		sprite.liquid = MugSprite.LiquidType.COCOA
 	needs_stir = false
 	contents_changed.emit()
 	return true
