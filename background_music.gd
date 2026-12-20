@@ -11,13 +11,15 @@ const VOLUME_TARGET_MAP: Dictionary[Stage, Array] = {
 @export var music_stage := Stage.BASE:
 	set(value):
 		music_stage = value
-		var targets := VOLUME_TARGET_MAP[music_stage]
-		for idx in range(len(Stage)):
-			var cur_vol := get_layer_volume(idx)
-			var target_vol: float = targets[idx]
-			if not is_equal_approx(cur_vol, target_vol):
-				var tween := create_tween()
-				tween.tween_method(func(vol: float): set_layer_volume(idx, vol), cur_vol, target_vol, fade_duration)
+		(func():
+			var targets := VOLUME_TARGET_MAP[music_stage]
+			for idx in range(len(Stage)):
+				var cur_vol := get_layer_volume(idx)
+				var target_vol: float = targets[idx]
+				if not is_equal_approx(cur_vol, target_vol):
+					var tween := create_tween()
+					tween.tween_method(func(vol: float): set_layer_volume(idx, vol), cur_vol, target_vol, fade_duration)
+		).call_deferred()
 
 @export var fade_duration: float = 1.0
 
