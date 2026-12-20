@@ -28,8 +28,12 @@ func _ready() -> void:
 func update_angles():
 	bg.radial_initial_angle = 360.0 - (gauge_size_deg / 2.0)
 	bg.radial_fill_degrees = gauge_size_deg
-	green.radial_fill_degrees = gauge_size_deg * gauge_good_frac
 	green.radial_initial_angle = fposmod(bg.radial_initial_angle + gauge_size_deg * gauge_good_start, 360.0)
+	green.radial_fill_degrees = gauge_size_deg * gauge_good_frac
+	print("pgauge: bg.radial_initial_angle=", bg.radial_initial_angle)
+	print("pgauge: bg.radial_fill_degrees=", bg.radial_fill_degrees)
+	print("pgauge: green.radial_initial_angle=", green.radial_initial_angle)
+	print("pgauge: green.radial_fill_degrees=", green.radial_fill_degrees)
 	update_needle()
 
 func update_needle():

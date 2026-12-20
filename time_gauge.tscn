@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://ba6cmpbl2l2dt"]
+
+[ext_resource type="Script" uid="uid://dus7h0mctmmi5" path="res://time_gauge.gd" id="1_81oik"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q1wmn"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5yajl"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 1, 1, 0.4)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 6
+
+[sub_resource type="Theme" id="Theme_1mtpv"]
+ProgressBar/styles/background = SubResource("StyleBoxFlat_q1wmn")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_5yajl")
+
+[node name="TimeGauge" type="ProgressBar" unique_id=923766876]
+custom_maximum_size = Vector2(-1, 6)
+offset_right = 88.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme = SubResource("Theme_1mtpv")
+max_value = 1.0
+show_percentage = false
+script = ExtResource("1_81oik")
+
+[node name="Green" type="ColorRect" parent="." unique_id=148508184]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 16.0
+offset_right = 40.0
+offset_bottom = 6.0
+color = Color(0, 0.75, 0, 1)

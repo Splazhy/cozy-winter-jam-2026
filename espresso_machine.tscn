@@ -2,45 +2,18 @@
 
 [ext_resource type="Texture2D" uid="uid://1y5maa3lv6hp" path="res://espresso_machine_base.png" id="1_6rado"]
 [ext_resource type="Script" uid="uid://cspij126u48j6" path="res://espresso_machine.gd" id="1_imtj2"]
-[ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="2_6rado"]
 [ext_resource type="PackedScene" uid="uid://ddi78ey7n16i" path="res://mug_platform.tscn" id="3_imtj2"]
+[ext_resource type="Texture2D" uid="uid://bk4s7k03kvlf7" path="res://espresso_stream.png" id="4_1yf4n"]
 [ext_resource type="Texture2D" uid="uid://d0bruem2d54dt" path="res://espresso_machine_lever.png" id="4_imtj2"]
 [ext_resource type="Texture2D" uid="uid://ba5g8g24n1lbu" path="res://espresso_machine_lever_handle.png" id="5_1mtpv"]
 [ext_resource type="Script" uid="uid://wyepifx1rvoy" path="res://draggable.gd" id="5_4b16l"]
+[ext_resource type="Texture2D" uid="uid://cneja1nwy72x1" path="res://portafilter_slotted.png" id="5_s7j36"]
 [ext_resource type="Script" uid="uid://v0r5eu4glgvr" path="res://pressure_gauge.gd" id="8_4b16l"]
-[ext_resource type="Script" uid="uid://dus7h0mctmmi5" path="res://time_gauge.gd" id="8_4ub68"]
+[ext_resource type="PackedScene" uid="uid://ba6cmpbl2l2dt" path="res://time_gauge.tscn" id="8_4ub68"]
 [ext_resource type="Texture2D" uid="uid://2rvjtp4jd3ss" path="res://radial_gauge_bg.png" id="9_1yf4n"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s6y45"]
 radius = 15.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q1wmn"]
-content_margin_left = 2.0
-content_margin_top = 2.0
-content_margin_right = 2.0
-content_margin_bottom = 2.0
-bg_color = Color(0.1, 0.1, 0.1, 0.3)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 6
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5yajl"]
-content_margin_left = 2.0
-content_margin_top = 2.0
-content_margin_right = 2.0
-content_margin_bottom = 2.0
-bg_color = Color(1, 1, 1, 0.4)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 6
-
-[sub_resource type="Theme" id="Theme_1mtpv"]
-ProgressBar/styles/background = SubResource("StyleBoxFlat_q1wmn")
-ProgressBar/styles/fill = SubResource("StyleBoxFlat_5yajl")
 
 [sub_resource type="Gradient" id="Gradient_1yf4n"]
 colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
@@ -51,6 +24,7 @@ width = 39
 
 [node name="EspressoMachine" type="Node2D" unique_id=1750001182]
 script = ExtResource("1_imtj2")
+lever_good_min = 0.55
 
 [node name="Body" type="Sprite2D" parent="." unique_id=2066257116]
 position = Vector2(-0.5, -149)
@@ -60,9 +34,12 @@ texture = ExtResource("1_6rado")
 
 [node name="Stream" type="Sprite2D" parent="." unique_id=1678986592]
 visible = false
-position = Vector2(0, -55)
-scale = Vector2(0.1875, 0.9375)
-texture = ExtResource("2_6rado")
+position = Vector2(0, -53)
+texture = ExtResource("4_1yf4n")
+
+[node name="Portafilter" type="Sprite2D" parent="." unique_id=1870769109]
+position = Vector2(-16, -89.5)
+texture = ExtResource("5_s7j36")
 
 [node name="Lever" type="Node2D" parent="." unique_id=269047774]
 z_index = 2
@@ -71,6 +48,9 @@ position = Vector2(0, -192)
 [node name="Rod" type="Sprite2D" parent="Lever" unique_id=2104668012]
 texture = ExtResource("4_imtj2")
 offset = Vector2(0, -28)
+
+[node name="BottomMarker" type="Marker2D" parent="Lever" unique_id=1849159834]
+position = Vector2(0, 55)
 
 [node name="Handle" type="Area2D" parent="Lever" unique_id=904283128]
 position = Vector2(0, -55)
@@ -83,31 +63,21 @@ texture = ExtResource("5_1mtpv")
 
 [node name="Draggable" type="Node" parent="Lever/Handle" unique_id=961271452]
 script = ExtResource("5_4b16l")
-hover_cursor = 8
-dragging_cursor = 8
 metadata/_custom_type_script = "uid://wyepifx1rvoy"
 
 [node name="Gauges" type="Node2D" parent="." unique_id=53390013]
 position = Vector2(-44, -113)
 
-[node name="TimeGauge" type="ProgressBar" parent="Gauges" unique_id=1093786550]
+[node name="GoodTimeGauge" parent="Gauges" unique_id=923766876 instance=ExtResource("8_4ub68")]
 unique_name_in_owner = true
-custom_maximum_size = Vector2(-1, 10)
-offset_right = 88.0
-offset_bottom = 10.0
-mouse_filter = 2
-theme = SubResource("Theme_1mtpv")
-max_value = 1.0
-show_percentage = false
-script = ExtResource("8_4ub68")
 
-[node name="Green" type="ColorRect" parent="Gauges/TimeGauge" unique_id=1155137721]
-show_behind_parent = true
-layout_mode = 0
-offset_left = 16.0
-offset_right = 40.0
-offset_bottom = 10.0
-color = Color(0, 0.75, 0, 1)
+[node name="ShotTimeGauge" parent="Gauges" unique_id=850758863 instance=ExtResource("8_4ub68")]
+unique_name_in_owner = true
+offset_top = -7.0
+offset_bottom = -1.0
+
+[node name="Green" parent="Gauges/ShotTimeGauge" index="0" unique_id=148508184]
+visible = false
 
 [node name="PressureGauge" type="Node2D" parent="Gauges" unique_id=667742775]
 unique_name_in_owner = true
@@ -151,3 +121,5 @@ position = Vector2(5.1801493e-07, -7.1492004)
 rotation = -1.5707964
 scale = Vector2(0.3922667, 1)
 texture = SubResource("GradientTexture1D_c4tdw")
+
+[editable path="Gauges/ShotTimeGauge"]
