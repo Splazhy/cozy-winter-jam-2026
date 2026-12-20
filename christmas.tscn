@@ -13,6 +13,14 @@
 [ext_resource type="Texture2D" uid="uid://b5h5ky3dmlli2" path="res://milk_dispenser.png" id="6_y3cke"]
 [ext_resource type="Script" uid="uid://dhtodsen22v17" path="res://cust_manager.gd" id="7_4io08"]
 [ext_resource type="Script" uid="uid://gk7bq4mjgmdi" path="res://screen_text.gd" id="7_eh88d"]
+[ext_resource type="Texture2D" uid="uid://cj0s3px0s3cyu" path="res://big_ass_screen.png" id="13_77t6c"]
+[ext_resource type="Shader" uid="uid://djrbfk6jq236p" path="res://texture_scroll.gdshader" id="15_6b8bt"]
+[ext_resource type="Texture2D" uid="uid://cxr3jvm5xb4y6" path="res://screen_filter.png" id="15_dijyg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6b8bt"]
+shader = ExtResource("15_6b8bt")
+shader_parameter/speed = Vector2(0, 0.05)
+shader_parameter/alpha = 0.25
 
 [node name="Christmas" type="Node2D" unique_id=504964791]
 script = ExtResource("1_vqafd")
@@ -84,12 +92,34 @@ cust_slot = NodePath("../MugPlatformCustSlot")
 [node name="CustomerMugPos" type="Marker2D" parent="CustManager" unique_id=1355235472]
 position = Vector2(470, 760)
 
-[node name="ScreenText" type="Label" parent="." unique_id=505274950]
-offset_left = 291.0
-offset_top = 368.0
-offset_right = 331.0
-offset_bottom = 391.0
+[node name="Screen" type="Sprite2D" parent="." unique_id=443387338]
+position = Vector2(309, 285)
+texture = ExtResource("13_77t6c")
+centered = false
+
+[node name="Margin" type="MarginContainer" parent="Screen" unique_id=343389364]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="ScreenText" type="Label" parent="Screen/Margin" unique_id=505274950]
+use_parent_material = true
+layout_mode = 2
+size_flags_vertical = 1
+autowrap_mode = 3
 script = ExtResource("7_eh88d")
+
+[node name="Effect" type="Sprite2D" parent="Screen" unique_id=201055219]
+material = SubResource("ShaderMaterial_6b8bt")
+texture = ExtResource("15_dijyg")
+centered = false
+offset = Vector2(3, 5)
 
 [node name="DevLabels" type="Node2D" parent="." unique_id=969278903]
 
