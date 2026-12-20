@@ -1,5 +1,5 @@
 @tool
-extends Sprite2D
+class_name MugSprite extends Sprite2D
 
 enum MugDecal {
 	NONE,
@@ -20,7 +20,7 @@ enum MugDecal {
 	TOMATO_VINES,
 }
 
-const MUG_DECAL_TO_REGION_POS : Dictionary[MugDecal, Vector2] = {
+const MUG_DECAL_TO_REGION_POS: Dictionary[MugDecal, Vector2] = {
 	MugDecal.HEART: Vector2i(0, 0),
 	MugDecal.CODE: Vector2i(1, 0),
 	MugDecal.POLKADOT_RAINBOW: Vector2i(2, 0),
@@ -57,7 +57,7 @@ enum LiquidType {
 	COFFEE,
 }
 
-const LIQUID_TYPE_TO_REGION_POS : Dictionary[LiquidType, Vector2] = {
+const LIQUID_TYPE_TO_REGION_POS: Dictionary[LiquidType, Vector2] = {
 	LiquidType.WATER: Vector2(0, 0),
 	LiquidType.MILK: Vector2(0, 1),
 	LiquidType.TEA: Vector2(0, 2),

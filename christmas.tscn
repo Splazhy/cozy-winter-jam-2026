@@ -58,4 +58,4 @@ mugs_container = NodePath("../Mugs")
 cust_slot = NodePath("../MugPlatformCustSlot")
 
 [node name="CustomerMugPos" type="Marker2D" parent="CustManager" unique_id=1355235472]
-position = Vector2(480, 664)
+position = Vector2(470, 760)

@@ -1,9 +1,37 @@
 class_name Mug extends Area2D
 
 @onready var draggable: Draggable = $Draggable
+@onready var mug_sprite: MugSprite = $Visuals/MugSprite
 var platform: MugPlatform
 
+
+# "water" | "milk" | "none" | "coffee"
+var filled: StringName = "none"
+var filling: StringName = "none"
+var milk_splashes := 0
+var sugar := 0
+var has_cocoa := false
+var needs_stir := false
+var has_stirstraw := false
+var has_teabag := false
+var tea_steeped := false
+
+func clear():
+	filled = "none"
+	filling = "none"
+	milk_splashes = 0
+	sugar = 0
+	has_cocoa = false
+	needs_stir = false
+	has_stirstraw = false
+	has_teabag = false
+	tea_steeped = false
+
+
+signal fill_finished
+
 @onready var visuals: Node2D = $Visuals
+
 
 func _ready() -> void:
 	draggable.drag_ended.connect(_on_drag_ended)
@@ -37,6 +65,142 @@ func _on_drag_ended():
 			platform.remove()
 		best_platform.place(self)
 
+func get_current_route() -> StringName:
+	if has_cocoa:
+		return "cocoa"
+	if has_teabag or tea_steeped:
+		return "tea"
+	if filled == "coffee":
+		return "coffee"
+	if filled == "milk":
+		return "milk"
+	return "none"
+
+func can_accept(ingredient: StringName) -> bool:
+	match ingredient:
+		"water":
+			return filled == "none"
+		"teabag":
+			return get_current_route() == "none"
+		"coffee":
+			return get_current_route() == "none" and filled != "water"
+		"cocoa":
+			return get_current_route() == "none"
+		"milk":
+			return true
+		"sugar":
+			return true
+		"stirstraw":
+			return not has_stirstraw
+		_:
+			assert(false, "unknown ingredient")
+			return false
+
+func print_mug_state():
+	print(
+		" filled=", filled,
+		" filling=", filling,
+		" milk_splashes=", milk_splashes,
+		" sugar=", sugar,
+		" has_cocoa=", has_cocoa,
+		" needs_stir=", needs_stir,
+		" has_stirstraw=", has_stirstraw,
+		" has_teabag=", has_teabag,
+		" tea_steeped=", tea_steeped
+	)
+
+func fill_amt_for(ingredient: StringName) -> float:
+	if not can_accept(ingredient):
+		return 0
+
+	if filled != "none" and ingredient == "milk":
+		return 0.1
+	else:
+		return 1
+
+# for dispensers
+func start_pour(ingredient: StringName) -> float:
+	if not can_accept(ingredient):
+		return 0
+	
+	assert(ingredient == "milk" or ingredient == "water" or ingredient == "coffee")
+
+	print("start pouring ingredient:", ingredient)
+	print_mug_state()
+
+	filling = ingredient
+	draggable.enabled = false
+	var t := create_tween()
+	t.tween_property(mug_sprite, "liquid_fill", 1.0, 1.0)
+	t.tween_callback(_on_pour_finish)
+	return fill_amt_for(ingredient)
+
+func _on_pour_finish():
+	assert(filling != "none")
+	fill_finished.emit()
+
+func stirrable_ingredient_types():
+	var count = 0
+	if filled != "none":
+		count += 1
+	if 0 < sugar:
+		count += 1
+	if has_cocoa:
+		count += 1
+	if filled != "milk" and 0 < milk_splashes:
+		count += 1
+	return count
+
+func stirrable_ingredient_count():
+	var count = 0
+	if filled != "none":
+		count += 1
+	count += sugar
+	if has_cocoa:
+		count += 1
+	count += milk_splashes
+	return count
+
 func accept(ingredient: StringName) -> bool:
+	if not can_accept(ingredient):
+		return false
+	
 	print("accepted ingredient:", ingredient)
-	return false
+	print_mug_state()
+
+	if filling != "none" and (ingredient == "milk" or ingredient == "water" or ingredient == "coffee"):
+		assert(filling == ingredient, "trying to accept incorrect fill-type ingredient while filling")
+		filling = "none"
+		draggable.enabled = true
+	
+	var ing_count_before = stirrable_ingredient_count()
+
+	match ingredient:
+		"milk":
+			if filled == "none":
+				filled = "milk"
+			else:
+				milk_splashes += 1
+		"water":
+			filled = "water"
+		"coffee":
+			filled = "coffee"
+		"cocoa":
+			has_cocoa = true
+		"sugar":
+			sugar += 1
+		"stirstraw":
+			has_stirstraw = true
+		"teabag":
+			has_teabag = true
+
+	var ing_types_after = stirrable_ingredient_types()
+	var ing_count_after = stirrable_ingredient_count()
+
+	if ing_types_after <= 1:
+		pass
+	elif ing_count_before < ing_count_after:
+		needs_stir = true
+
+	print_mug_state()
+	return true
