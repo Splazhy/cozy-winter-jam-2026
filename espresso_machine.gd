@@ -83,18 +83,20 @@ func lerp_gauge_opacities(delta: float):
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if handle_dragger.dragging:
+		var y := lever.to_local(handle_dragger.get_target_position()).y
+		handle.position.y = clampf(y, top_y, bottom_y)
+	else:
+		lerp_handle_back(delta)
+	
+	rod.scale.y = handle.position.y / top_y
+
+	var pull := inverse_lerp(top_y, bottom_y, handle.position.y)
+
+	pressure_gauge.value = lerpf(pull, pressure_gauge.value, pow(0.05, delta))
+
 	if pulling:
 		shot_time += delta
-		if handle_dragger.dragging:
-			var y := lever.to_local(handle_dragger.get_target_position()).y
-			handle.position.y = clampf(y, top_y, bottom_y)
-		else:
-			lerp_handle_back(delta)
-
-		rod.scale.y = handle.position.y / top_y
-		var pull := inverse_lerp(top_y, bottom_y, handle.position.y)
-
-		pressure_gauge.value = lerpf(pull, pressure_gauge.value, pow(0.05, delta))
 
 		# yes, using lerped value is a feature
 		if lever_good_min <= pressure_gauge.value and pressure_gauge.value <= lever_good_max:
@@ -107,5 +109,5 @@ func _process(delta: float) -> void:
 			_finish_pull()
 	else:
 		lerp_handle_back(delta)
-	
+
 	lerp_gauge_opacities(delta)
