@@ -1,9 +1,11 @@
 class_name Mug extends Area2D
 
+static var last_hovered: Mug = null
+
 @onready var draggable: Draggable = $Draggable
 @onready var mug_sprite: MugSprite = $Visuals/MugSprite
 var platform: MugPlatform
-
+var order: Order
 
 # "water" | "milk" | "none" | "coffee"
 var filled: StringName = "none"
@@ -50,6 +52,11 @@ func _ready() -> void:
 	draggable.drag_ended.connect(_on_drag_ended)
 	draggable.drag_started.connect(func(): sprite.adjust_z_order(false))
 	draggable.drag_ended.connect(func(): sprite.adjust_z_order(true))
+	mouse_entered.connect(func(): Mug.last_hovered = self)
+	tree_exited.connect(func():
+		if Mug.last_hovered == self:
+			Mug.last_hovered = null
+	)
 
 func _process(delta: float) -> void:
 	var last_gpos = global_position
@@ -123,6 +130,42 @@ func print_mug_state():
 		" has_teabag=", has_teabag,
 		" tea_steeped=", tea_steeped
 	)
+
+func status_text() -> String:
+	var lines: PackedStringArray = []
+
+	var order_text: String = "Order: " + order.drink
+	if order.drink != "water":
+		order_text += ", "
+		order_text += str(order.sugar) if order.sugar else "no"
+		order_text += " sugar"
+
+	if order.milk_splash:
+		order_text += ", +milk"
+	lines.append(order_text)
+
+	var mug_text_parts: PackedStringArray = []
+	if filled != "none":
+		if filled == "water":
+			if has_cocoa:
+				mug_text_parts.append("hot choco")
+			elif tea_steeped:
+				mug_text_parts.append("tea")
+			else:
+				mug_text_parts.append("water")
+		else:
+			mug_text_parts.append(filled)
+	if sugar:
+		mug_text_parts.append(str(sugar, " sugar"))
+	if milk_splashes:
+		mug_text_parts.append(str("+", milk_splashes, " milk"))
+	
+	if mug_text_parts.size() == 0:
+		mug_text_parts.append("empty")
+
+	lines.append("Mug: " + ", ".join(mug_text_parts))
+
+	return "\n".join(lines)
 
 func fill_amt_for(ingredient: StringName) -> float:
 	if not can_accept(ingredient):

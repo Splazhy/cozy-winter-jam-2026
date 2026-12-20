@@ -25,8 +25,9 @@ func request_mug() -> bool:
 
 	if not cust_slot.can_accept(null):
 		return false
-	var mug = mug_scene.instantiate()
+	var mug: Mug = mug_scene.instantiate()
 	mug.decal = MugSprite.MugDecal.values().pick_random()
+	mug.order = Order.new_random()
 	mugs_container.add_child(mug)
 	mug.global_position = customer_mug_pos.global_position
 	assert(cust_slot.place(mug))

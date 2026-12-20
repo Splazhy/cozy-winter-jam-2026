@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://co3x3114mn2os" path="res://ingredient_source.tscn" id="5_tkox0"]
 [ext_resource type="PackedScene" uid="uid://ddi78ey7n16i" path="res://mug_platform.tscn" id="6_fwo8h"]
 [ext_resource type="Script" uid="uid://dhtodsen22v17" path="res://cust_manager.gd" id="7_4io08"]
+[ext_resource type="Script" uid="uid://gk7bq4mjgmdi" path="res://screen_text.gd" id="7_eh88d"]
 
 [node name="Christmas" type="Node2D" unique_id=504964791]
 script = ExtResource("1_vqafd")
@@ -59,3 +60,10 @@ cust_slot = NodePath("../MugPlatformCustSlot")
 
 [node name="CustomerMugPos" type="Marker2D" parent="CustManager" unique_id=1355235472]
 position = Vector2(470, 760)
+
+[node name="ScreenText" type="Label" parent="." unique_id=505274950]
+offset_left = 291.0
+offset_top = 368.0
+offset_right = 331.0
+offset_bottom = 391.0
+script = ExtResource("7_eh88d")
