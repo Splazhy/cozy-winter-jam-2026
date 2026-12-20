@@ -45,7 +45,7 @@ func clear():
 	tea_steeped = false
 	tea_bitter = false
 	tea_steep_time = 0.0
-	mug_sprite.liquid = MugSprite.LiquidType.WATER
+	mug_sprite.clear()
 
 signal fill_finished
 signal contents_changed
