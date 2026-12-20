@@ -1,5 +1,5 @@
 @tool
-extends Sprite2D
+class_name MugSprite extends Sprite2D
 
 enum MugDecal {
 	NONE,
@@ -39,7 +39,7 @@ const MUG_DECAL_TO_REGION_POS : Dictionary[MugDecal, Vector2] = {
 	MugDecal.NONE: Vector2i(3, 3),
 }
 
-const MUG_SPRITE_SIZE = Vector2(76, 70)
+const MUG_SPRITE_SIZE = Vector2(76, 66)
 
 @export var decal := MugDecal.NONE:
 	set(value):
@@ -72,11 +72,16 @@ const LIQUID_SPRITE_SIZE = Vector2(54, 8)
 		if value == liquid:
 			return
 		liquid = value
-		$Liquid.region_rect.position = LIQUID_SPRITE_SIZE * LIQUID_TYPE_TO_REGION_POS[liquid]
+		# We need call_deferred here because the setter might get called before _ready()
+		(func():
+			$Liquid.region_rect.position = LIQUID_SPRITE_SIZE * LIQUID_TYPE_TO_REGION_POS[liquid]
+		).call_deferred()
 
 @export var liquid_fill := 0.0:
 	set(value):
 		if value == liquid_fill:
 			return
 		liquid_fill = clamp(value, 0, 1)
-		$Liquid.offset.y = lerp(50, 0, liquid_fill)
+		(func():
+			$Liquid.offset.y = lerp(50, 0, liquid_fill)
+		).call_deferred()
