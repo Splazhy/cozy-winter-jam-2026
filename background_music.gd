@@ -2,39 +2,36 @@ extends AudioStreamPlayer
 
 enum Stage {BASE, WARM, JOLLY}
 
-@export var test_music_stage: Stage = Stage.BASE # temp for testing
+const VOLUME_TARGET_MAP: Dictionary[Stage, Array] = {
+	Stage.BASE: [1.0, 0.0, 0.0],
+	Stage.WARM: [1.0, 1.0, 0.0],
+	Stage.JOLLY: [1.0, 1.0, 1.0],
+}
+
+@export var music_stage := Stage.BASE:
+	set(value):
+		music_stage = value
+		var targets := VOLUME_TARGET_MAP[music_stage]
+		for idx in range(len(Stage)):
+			var cur_vol := get_layer_volume(idx)
+			var target_vol: float = targets[idx]
+			if not is_equal_approx(cur_vol, target_vol):
+				var tween := create_tween()
+				tween.tween_method(func(vol: float): set_layer_volume(idx, vol), cur_vol, target_vol, fade_duration)
+
+@export var fade_duration: float = 1.0
 
 var music_stream: AudioStreamSynchronized
 
 func _ready() -> void:
 	music_stream = stream as AudioStreamSynchronized
-	turn_base()
-
-func _process(_delta: float) -> void:
-	match test_music_stage:
-		Stage.BASE:
-			turn_base()
-		Stage.WARM:
-			turn_warm()
-		Stage.JOLLY:
-			turn_jolly()
+	music_stage = music_stage  # Hack to activate setter of music_stage
 
 # individual layer volume
 func set_layer_volume(layer: Stage, volume: float) -> void:
-	var target_db := linear_to_db(volume)
+	var target_db := linear_to_db(maxf(volume, 1e-4))
+	print(layer, " ", target_db)
 	music_stream.set_sync_stream_volume(layer, target_db)
 
-func turn_base() -> void: # Final Fantasy AHH
-	set_layer_volume(Stage.BASE, 1.0)
-	set_layer_volume(Stage.WARM, 0.0)
-	set_layer_volume(Stage.JOLLY, 0.0)
-
-func turn_warm() -> void:
-	set_layer_volume(Stage.BASE, 1.0)
-	set_layer_volume(Stage.WARM, 1.0)
-	set_layer_volume(Stage.JOLLY, 0.0)
-
-func turn_jolly() -> void:
-	set_layer_volume(Stage.BASE, 1.0)
-	set_layer_volume(Stage.WARM, 1.0)
-	set_layer_volume(Stage.JOLLY, 1.0)
+func get_layer_volume(layer: Stage) -> float:
+	return db_to_linear(music_stream.get_sync_stream_volume(layer))

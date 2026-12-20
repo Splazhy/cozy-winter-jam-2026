@@ -29,7 +29,7 @@ shader_parameter/alpha = 0.25
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_myp84"]
 stream_count = 3
 stream_0/stream = ExtResource("14_6b8bt")
-stream_0/volume = 0.0
+stream_0/volume = -60.0
 stream_1/stream = ExtResource("15_myp84")
 stream_1/volume = -60.0
 stream_2/stream = ExtResource("16_lpqwb")
@@ -188,9 +188,9 @@ text = "stirstraw"
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1222145763]
 stream = SubResource("AudioStreamSynchronized_myp84")
 autoplay = true
-bus = &"Music"
 script = ExtResource("17_fd3k8")
-test_music_stage = 2
+music_stage = 1
+fade_duration = 5.0
 
 [editable path="WaterDispenser"]
 [editable path="MilkDispenser"]
