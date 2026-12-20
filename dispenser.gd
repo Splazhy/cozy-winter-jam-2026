@@ -45,6 +45,7 @@ func dispense():
 		stream.visible = true
 		stream.scale.x = fill_strength * stream_original_scale.x
 		spigot_sprite.play("open")
+		Sfx.play(&"dispensing")
 		_update_cursor()
 		await dispensing_to.fill_finished
 		end_dispensing()
