@@ -141,7 +141,7 @@ texture = ExtResource("8_xvkbk")
 position = Vector2(0, -26)
 shape = SubResource("RectangleShape2D_4xup4")
 
-[node name="Marker2D" type="Marker2D" parent="Disposal" unique_id=396402104]
+[node name="DisposalMarker" type="Marker2D" parent="Disposal" unique_id=396402104 groups=["disposal_marker"]]
 position = Vector2(-23, -28)
 
 [node name="WaterDispenser" parent="." unique_id=1750001182 instance=ExtResource("4_fwo8h")]

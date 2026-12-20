@@ -54,6 +54,7 @@ func _ready() -> void:
 		grab_offset = parent.global_position - parent.get_global_mouse_position()
 		dragging = true
 		current = self
+		_refresh_cursor()
 
 func _on_input_event(viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:

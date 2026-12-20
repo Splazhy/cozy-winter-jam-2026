@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://drgwfuq3isc05" path="res://straw.png" id="3_ga638"]
 [ext_resource type="Texture2D" uid="uid://0qp74i5wkfb5" path="res://sugar_item.png" id="4_uh1f1"]
 [ext_resource type="Texture2D" uid="uid://2t6whq2hadfp" path="res://tea_item.png" id="5_6f4si"]
+[ext_resource type="Texture2D" uid="uid://d4cf5sy3chktc" path="res://used_teabag.png" id="6_ga638"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s62ag"]
 atlas = ExtResource("2_ja0kt")
@@ -56,6 +57,14 @@ animations = [{
 "loop": 1,
 "name": &"teabag",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_ga638")
+}],
+"loop": 1,
+"name": &"used_teabag",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fwo8h"]
@@ -72,7 +81,7 @@ script = ExtResource("1_vi3k5")
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=2047068162]
 position = Vector2(-1.9073486e-06, 0)
 sprite_frames = SubResource("SpriteFrames_g0bpc")
-animation = &"teabag"
+animation = &"used_teabag"
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1574679636]
 shape = SubResource("RectangleShape2D_fwo8h")
