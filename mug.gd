@@ -7,6 +7,11 @@ static var last_hovered: Mug = null
 @onready var visuals: Node2D = $Visuals
 @onready var sprite: MugSprite = %MugSprite
 @onready var straw: Straw = %Straw
+@onready var progressbar: ProgressBar = %ProgressBar
+
+const TEA_STEEP_MIN_TIME := 4.0
+const TEA_STEEP_MAX_TIME := 10.0
+
 var platform: MugPlatform
 var order: Order
 var leave_pos = null
@@ -26,6 +31,7 @@ var has_stirstraw := false:
 var has_teabag := false
 var tea_steeped := false
 var tea_bitter := false # requires tea_steeped == true
+var tea_steep_time := 0.0
 
 func clear():
 	filled = "none"
@@ -37,7 +43,8 @@ func clear():
 	has_stirstraw = false
 	has_teabag = false
 	tea_steeped = false
-
+	tea_bitter = false
+	tea_steep_time = 0.0
 
 signal fill_finished
 signal contents_changed
@@ -71,7 +78,39 @@ func _ready() -> void:
 			Mug.last_hovered = null
 	)
 
+func _update_progress_bar():
+	progressbar.visible = false
+	progressbar.self_modulate = Color8(255, 255, 255)
+	if _is_steeping_tea():
+		if tea_steep_time < TEA_STEEP_MIN_TIME:
+			progressbar.value = tea_steep_time / TEA_STEEP_MIN_TIME
+			progressbar.visible = true
+		elif tea_steep_time < TEA_STEEP_MAX_TIME:
+			progressbar.value = (TEA_STEEP_MAX_TIME - tea_steep_time) / (TEA_STEEP_MAX_TIME - TEA_STEEP_MIN_TIME)
+			progressbar.visible = true
+			progressbar.self_modulate = Color8(0, 255, 0)
+	elif tea_bitter:
+		progressbar.visible = true
+		progressbar.value = 0
+		progressbar.self_modulate = Color8(255, 0, 0)
+
+
+func _is_steeping_tea() -> bool:
+	return has_teabag and filled == "water" and filling == "none" and not tea_bitter
+
 func _process(delta: float) -> void:
+	if _is_steeping_tea():
+		tea_steep_time += delta
+		if TEA_STEEP_MIN_TIME < tea_steep_time and not tea_steeped:
+			tea_steeped = true
+			sprite.liquid = MugSprite.LiquidType.TEA
+			contents_changed.emit()
+		if TEA_STEEP_MAX_TIME < tea_steep_time and not tea_bitter:
+			tea_bitter = true
+			contents_changed.emit()
+
+	_update_progress_bar()
+
 	var last_gpos = global_position
 	if draggable.dragging:
 		global_position = draggable.get_target_position()

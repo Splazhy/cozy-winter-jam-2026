@@ -13,6 +13,34 @@ size = Vector2(84, 78)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rbfcg"]
 size = Vector2(20, 48.166603)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q1wmn"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5yajl"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 1, 1, 0.4)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 6
+
+[sub_resource type="Theme" id="Theme_ukodm"]
+ProgressBar/styles/background = SubResource("StyleBoxFlat_q1wmn")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_5yajl")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eh88d"]
 size = Vector2(74, 48)
 
@@ -57,6 +85,19 @@ script = ExtResource("4_5yajl")
 hover_cursor = 10
 dragging_cursor = 10
 metadata/_custom_type_script = "uid://wyepifx1rvoy"
+
+[node name="ProgressBar" type="ProgressBar" parent="Visuals" unique_id=1620787568]
+unique_name_in_owner = true
+visible = false
+custom_maximum_size = Vector2(-1, 10)
+offset_left = -44.0
+offset_top = -84.0
+offset_right = 44.0
+offset_bottom = -74.0
+mouse_filter = 2
+theme = SubResource("Theme_ukodm")
+max_value = 1.0
+show_percentage = false
 
 [node name="MugOpening" type="Area2D" parent="." unique_id=1555606549 groups=["mug_opening"]]
 collision_layer = 2
