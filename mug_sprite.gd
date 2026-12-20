@@ -39,7 +39,7 @@ const MUG_DECAL_TO_REGION_POS: Dictionary[MugDecal, Vector2] = {
 	MugDecal.NONE: Vector2i(3, 3),
 }
 
-const MUG_SPRITE_SIZE = Vector2(76, 70)
+const MUG_SPRITE_SIZE = Vector2(76, 66)
 
 @export var decal := MugDecal.NONE:
 	set(value):
@@ -72,11 +72,29 @@ const LIQUID_SPRITE_SIZE = Vector2(54, 8)
 		if value == liquid:
 			return
 		liquid = value
-		$Liquid.region_rect.position = LIQUID_SPRITE_SIZE * LIQUID_TYPE_TO_REGION_POS[liquid]
+		# We need call_deferred here because the setter might get called before _ready()
+		(func():
+			$Liquid.region_rect.position = LIQUID_SPRITE_SIZE * LIQUID_TYPE_TO_REGION_POS[liquid]
+		).call_deferred()
 
 @export var liquid_fill := 0.0:
 	set(value):
 		if value == liquid_fill:
 			return
 		liquid_fill = clamp(value, 0, 1)
-		$Liquid.offset.y = lerp(50, 0, liquid_fill)
+		(func():
+			$Liquid.offset.y = lerp(50, 0, liquid_fill)
+		).call_deferred()
+
+
+func adjust_z_order(fake_depth: bool):
+	$Liquid.z_as_relative = fake_depth
+	$Back.z_as_relative = fake_depth
+	if fake_depth:
+		self.z_index = 0
+		$Liquid.z_index = -2
+		$Back.z_index = -3
+	else:
+		self.z_index = 5
+		$Liquid.z_index = 4
+		$Back.z_index = 3
