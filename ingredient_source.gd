@@ -18,7 +18,7 @@ func _ready() -> void:
 func _on_input_event(viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			var spoon = item_scene.instantiate()
+			var spoon: HeldIngredient = item_scene.instantiate()
 			spoon.ingredient = self.ingredient
 			spoon.global_position = get_global_mouse_position()
 			held_items_container.add_child(spoon)

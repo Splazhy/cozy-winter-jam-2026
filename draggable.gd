@@ -11,6 +11,7 @@ signal drag_ended
 
 var dragging := false
 var grab_offset := Vector2.ZERO
+var enabled := true
 
 @onready var parent: CollisionObject2D = get_parent()
 
@@ -21,13 +22,14 @@ func _ready() -> void:
 	parent.mouse_exited.connect(func(): CursorSwitcher.pop(CursorSwitcher.CursorPrecedence.Hovering))
 
 	if start_held:
+		assert(enabled)
 		grab_offset = parent.global_position - parent.get_global_mouse_position()
 		dragging = true
 		current = self
 
 func _on_input_event(viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed and not current:
+		if enabled and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and not current:
 			dragging = true
 			grab_offset = parent.global_position - parent.get_global_mouse_position()
 			current = self
