@@ -17,6 +17,7 @@ var needs_stir := false
 var has_stirstraw := false
 var has_teabag := false
 var tea_steeped := false
+var tea_bitter := false # requires tea_steeped == true
 
 func clear():
 	filled = "none"
@@ -164,6 +165,13 @@ func status_text() -> String:
 		mug_text_parts.append("empty")
 
 	lines.append("Mug: " + ", ".join(mug_text_parts))
+
+	var blocker_states_parts: PackedStringArray = []
+	if needs_stir:
+		blocker_states_parts.append("Needs stirring")
+	if tea_bitter:
+		blocker_states_parts.append("Too bitter")
+	lines.append(", ".join(blocker_states_parts))
 
 	return "\n".join(lines)
 
