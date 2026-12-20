@@ -32,7 +32,6 @@ func _ready() -> void:
 # individual layer volume
 func set_layer_volume(layer: Stage, volume: float) -> void:
 	var target_db := linear_to_db(maxf(volume, 1e-4))
-	print(layer, " ", target_db)
 	music_stream.set_sync_stream_volume(layer, target_db)
 
 func get_layer_volume(layer: Stage) -> float:
