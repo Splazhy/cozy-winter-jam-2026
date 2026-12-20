@@ -65,6 +65,9 @@ func _ready() -> void:
 		sprite.adjust_z_order(true)
 		straw.adjust_z_order(true)
 		)
+	draggable.drag_started.connect(func(): 
+		Sfx.play("grab")
+		)
 	mouse_entered.connect(func(): Mug.last_hovered = self)
 	tree_exited.connect(func():
 		if Mug.last_hovered == self:
@@ -297,10 +300,12 @@ func accept(ingredient: StringName) -> bool:
 			has_cocoa = true
 		"sugar":
 			sugar += 1
+			Sfx.play(&"sugar")
 		"stirstraw":
 			has_stirstraw = true
 		"teabag":
 			has_teabag = true
+			Sfx.play(&"teabag")
 
 	var ing_types_after = stirrable_ingredient_types()
 	var ing_count_after = stirrable_ingredient_count()
