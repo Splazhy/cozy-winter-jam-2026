@@ -14,7 +14,7 @@
 size = Vector2(84, 78)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rbfcg"]
-size = Vector2(20, 48.166603)
+size = Vector2(28.897774, 59.29418)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ukodm"]
 size = Vector2(29, 34)
@@ -83,7 +83,7 @@ texture = ExtResource("4_q1wmn")
 offset = Vector2(0, -50)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Visuals/Straw" unique_id=1557243196]
-position = Vector2(0, -78.08332)
+position = Vector2(-3.8146973e-06, -83.64716)
 scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_rbfcg")
 debug_color = Color(0.8601975, 0.36269084, 9.62615e-07, 0.41960785)
