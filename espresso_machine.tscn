@@ -15,6 +15,18 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_s6y45"]
 radius = 15.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4tmgv"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.48427027, 1, 0.34742486, 0.4)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 6
+
 [sub_resource type="Gradient" id="Gradient_1yf4n"]
 colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
 
@@ -68,9 +80,6 @@ metadata/_custom_type_script = "uid://wyepifx1rvoy"
 [node name="Gauges" type="Node2D" parent="." unique_id=53390013]
 position = Vector2(-44, -113)
 
-[node name="GoodTimeGauge" parent="Gauges" unique_id=923766876 instance=ExtResource("8_4ub68")]
-unique_name_in_owner = true
-
 [node name="ShotTimeGauge" parent="Gauges" unique_id=850758863 instance=ExtResource("8_4ub68")]
 unique_name_in_owner = true
 offset_top = -7.0
@@ -78,6 +87,11 @@ offset_bottom = -1.0
 
 [node name="Green" parent="Gauges/ShotTimeGauge" index="0" unique_id=148508184]
 visible = false
+
+[node name="GoodTimeGauge" parent="Gauges" unique_id=923766876 instance=ExtResource("8_4ub68")]
+unique_name_in_owner = true
+offset_bottom = 6.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_4tmgv")
 
 [node name="PressureGauge" type="Node2D" parent="Gauges" unique_id=667742775]
 unique_name_in_owner = true

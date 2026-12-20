@@ -4,6 +4,7 @@ class_name EspressoMachine extends Node2D
 @onready var pressure_gauge: PressureGauge = %PressureGauge
 @onready var good_time_gauge: TimeGauge = %GoodTimeGauge
 @onready var shot_time_gauge: TimeGauge = %ShotTimeGauge
+@onready var gauges: Node2D = $Gauges
 @onready var stream: Sprite2D = $Stream
 
 @export var shot_time_max := 5.0
@@ -65,10 +66,20 @@ func _ready() -> void:
 	good_time_gauge.gauge_good_start = good_duration_min / shot_time_max
 	good_time_gauge.gauge_good_frac = (good_duration_max - good_duration_min) / shot_time_max
 
+	gauges.modulate.a = 0.0
+	good_time_gauge.modulate.a = 0.0
+
 	handle_dragger.drag_started.connect(_start_pull)
 
 func lerp_handle_back(delta: float):
 	handle.position.y = lerpf(top_y, handle.position.y, pow(0.000001, delta))
+
+func lerp_gauge_opacities(delta: float):
+	var t_gauges_a = 1.0 if pulling else 0.0
+	var t_good_time_gauge_a = 1.0 if pulling and 0 < good_time else 0.0
+
+	gauges.modulate.a = lerpf(t_gauges_a, gauges.modulate.a, pow(0.001, delta))
+	good_time_gauge.modulate.a = lerpf(t_good_time_gauge_a, good_time_gauge.modulate.a, pow(0.001, delta))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -92,7 +103,9 @@ func _process(delta: float) -> void:
 		good_time_gauge.frac = good_time / shot_time_max
 		shot_time_gauge.frac = shot_time / shot_time_max
 
-		if shot_time_max <= shot_time:
+		if shot_time_max <= shot_time or good_duration_max < good_time:
 			_finish_pull()
 	else:
 		lerp_handle_back(delta)
+	
+	lerp_gauge_opacities(delta)
