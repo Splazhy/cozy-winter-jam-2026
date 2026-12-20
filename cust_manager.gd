@@ -57,6 +57,7 @@ func request_mug() -> bool:
 	mug.global_position = customer_mug_pos.global_position
 	assert(cust_slot.place(mug))
 
+	Sfx.play("order")
 	return true
 
 func request_pickup() -> bool:
