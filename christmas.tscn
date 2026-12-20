@@ -23,6 +23,22 @@
 [ext_resource type="AudioStream" uid="uid://8ep0n7ihqoru" path="res://music_jolly.ogg" id="16_lpqwb"]
 [ext_resource type="Script" uid="uid://661oodgh12wo" path="res://background_music.gd" id="17_fd3k8"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h5tw4"]
+resource_local_to_scene = true
+size = Vector2(54, 55)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bxfc"]
+resource_local_to_scene = true
+size = Vector2(20, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ucfm1"]
+resource_local_to_scene = true
+size = Vector2(40, 47)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ascyp"]
+resource_local_to_scene = true
+size = Vector2(16, 103)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6b8bt"]
 shader = ExtResource("15_6b8bt")
 shader_parameter/speed = Vector2(0, 0.05)
@@ -40,29 +56,53 @@ stream_2/volume = -60.0
 [node name="Christmas" type="Node2D" unique_id=504964791]
 script = ExtResource("1_vqafd")
 
-[node name="IngredientSource" parent="." unique_id=323125774 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
+[node name="CocoaSource" parent="." unique_id=323125774 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
 position = Vector2(184, 310)
 ingredient = &"cocoa"
 held_items_container = NodePath("../HeldItems")
+
+[node name="Sprite2D" parent="CocoaSource" index="0" unique_id=658808470]
 texture = ExtResource("3_coimm")
 
-[node name="IngredientSource2" parent="." unique_id=1037288628 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
+[node name="CollisionShape2D" parent="CocoaSource" index="1" unique_id=1282425532]
+position = Vector2(3, -1)
+shape = SubResource("RectangleShape2D_h5tw4")
+
+[node name="SugarSource" parent="." unique_id=1037288628 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
 position = Vector2(43, 306)
 ingredient = &"sugar"
 held_items_container = NodePath("../HeldItems")
+
+[node name="Sprite2D" parent="SugarSource" index="0" unique_id=658808470]
 texture = ExtResource("4_ikygu")
 
-[node name="IngredientSource3" parent="." unique_id=684295428 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
+[node name="CollisionShape2D" parent="SugarSource" index="1" unique_id=1282425532]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_1bxfc")
+
+[node name="TeabagSource" parent="." unique_id=684295428 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
 position = Vector2(287, 198)
 ingredient = &"teabag"
 held_items_container = NodePath("../HeldItems")
+
+[node name="Sprite2D" parent="TeabagSource" index="0" unique_id=658808470]
 texture = ExtResource("3_y3cke")
 
-[node name="IngredientSource4" parent="." unique_id=1905430541 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
+[node name="CollisionShape2D" parent="TeabagSource" index="1" unique_id=1282425532]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_ucfm1")
+
+[node name="StirStrawSource" parent="." unique_id=1905430541 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
 position = Vector2(430, 195)
 ingredient = &"stirstraw"
 held_items_container = NodePath("../HeldItems")
+
+[node name="Sprite2D" parent="StirStrawSource" index="0" unique_id=658808470]
 texture = ExtResource("6_ikygu")
+
+[node name="CollisionShape2D" parent="StirStrawSource" index="1" unique_id=1282425532]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_ascyp")
 
 [node name="MugPlatform" parent="." unique_id=1438665967 instance=ExtResource("6_fwo8h")]
 position = Vector2(277, 910)
@@ -204,5 +244,9 @@ script = ExtResource("17_fd3k8")
 music_stage = 2
 fade_duration = 5.0
 
+[editable path="CocoaSource"]
+[editable path="SugarSource"]
+[editable path="TeabagSource"]
+[editable path="StirStrawSource"]
 [editable path="WaterDispenser"]
 [editable path="MilkDispenser"]

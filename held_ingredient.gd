@@ -20,10 +20,12 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if draggable.dragging:
+		CursorSwitcher.append(Input.CURSOR_DRAG, CursorSwitcher.CursorPrecedence.Dragging)
 		global_position = draggable.get_target_position()
 		sprite.play(ingredient)
 		collision.shape.size = SHAPES[ingredient]
 	else:
+		CursorSwitcher.pop(CursorSwitcher.CursorPrecedence.Dragging)
 		global_position = lerp(original_pos, global_position, pow(1e-7, delta))
 		if global_position.distance_to(original_pos) < 1.0:
 			queue_free()
