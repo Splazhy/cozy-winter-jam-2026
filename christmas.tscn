@@ -26,7 +26,7 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h5tw4"]
 resource_local_to_scene = true
-size = Vector2(54, 55)
+size = Vector2(54, 51.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1bxfc"]
 resource_local_to_scene = true
@@ -60,66 +60,72 @@ stream_2/volume = -60.0
 [node name="Christmas" type="Node2D" unique_id=504964791]
 script = ExtResource("1_vqafd")
 
-[node name="CocoaSource" parent="." unique_id=323125774 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
-position = Vector2(184, 310)
+[node name="Shelves" type="Node2D" parent="." unique_id=66288158]
+
+[node name="CocoaSource" parent="Shelves" unique_id=323125774 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
+position = Vector2(448, 275)
 ingredient = &"cocoa"
-held_items_container = NodePath("../HeldItems")
+held_items_container = NodePath("../../HeldItems")
 
-[node name="Sprite2D" parent="CocoaSource" index="0" unique_id=658808470]
+[node name="Sprite2D" parent="Shelves/CocoaSource" index="0" unique_id=658808470]
 texture = ExtResource("3_coimm")
+offset = Vector2(0, -29.5)
 
-[node name="CollisionShape2D" parent="CocoaSource" index="1" unique_id=1282425532]
-position = Vector2(3, -1)
+[node name="CollisionShape2D" parent="Shelves/CocoaSource" index="1" unique_id=1282425532]
+position = Vector2(3, -30.25)
 shape = SubResource("RectangleShape2D_h5tw4")
 
-[node name="SugarSource" parent="." unique_id=1037288628 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
-position = Vector2(43, 306)
+[node name="SugarSource" parent="Shelves" unique_id=1037288628 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
+position = Vector2(348, 275)
 ingredient = &"sugar"
-held_items_container = NodePath("../HeldItems")
+held_items_container = NodePath("../../HeldItems")
 
-[node name="Sprite2D" parent="SugarSource" index="0" unique_id=658808470]
+[node name="Sprite2D" parent="Shelves/SugarSource" index="0" unique_id=658808470]
 texture = ExtResource("4_ikygu")
+offset = Vector2(0, -36)
 
-[node name="CollisionShape2D" parent="SugarSource" index="1" unique_id=1282425532]
-position = Vector2(0, -2)
+[node name="CollisionShape2D" parent="Shelves/SugarSource" index="1" unique_id=1282425532]
+position = Vector2(0, -38)
 shape = SubResource("RectangleShape2D_1bxfc")
 
-[node name="TeabagSource" parent="." unique_id=684295428 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
-position = Vector2(287, 198)
+[node name="TeabagSource" parent="Shelves" unique_id=684295428 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
+position = Vector2(387, 275)
 ingredient = &"teabag"
-held_items_container = NodePath("../HeldItems")
+held_items_container = NodePath("../../HeldItems")
 
-[node name="Sprite2D" parent="TeabagSource" index="0" unique_id=658808470]
+[node name="Sprite2D" parent="Shelves/TeabagSource" index="0" unique_id=658808470]
 texture = ExtResource("3_y3cke")
+offset = Vector2(0, -25)
 
-[node name="CollisionShape2D" parent="TeabagSource" index="1" unique_id=1282425532]
-position = Vector2(0, -2.5)
+[node name="CollisionShape2D" parent="Shelves/TeabagSource" index="1" unique_id=1282425532]
+position = Vector2(0, -27)
 shape = SubResource("RectangleShape2D_ucfm1")
 
-[node name="StirStrawSource" parent="." unique_id=1905430541 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
-position = Vector2(430, 195)
+[node name="StirStrawSource" parent="Shelves" unique_id=1905430541 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
+position = Vector2(321, 275)
 ingredient = &"stirstraw"
-held_items_container = NodePath("../HeldItems")
+held_items_container = NodePath("../../HeldItems")
 
-[node name="Sprite2D" parent="StirStrawSource" index="0" unique_id=658808470]
+[node name="Sprite2D" parent="Shelves/StirStrawSource" index="0" unique_id=658808470]
 texture = ExtResource("6_ikygu")
+offset = Vector2(0, -53.5)
 
-[node name="CollisionShape2D" parent="StirStrawSource" index="1" unique_id=1282425532]
-position = Vector2(0, -1.5)
+[node name="CollisionShape2D" parent="Shelves/StirStrawSource" index="1" unique_id=1282425532]
+position = Vector2(0, -55)
 shape = SubResource("RectangleShape2D_ascyp")
 
-[node name="MugPlatform" parent="." unique_id=1438665967 instance=ExtResource("6_fwo8h")]
-position = Vector2(277, 910)
-
 [node name="MugPlatformCustSlot" parent="." unique_id=603623219 instance=ExtResource("6_fwo8h")]
-position = Vector2(470, 778)
+position = Vector2(469.00003, 638)
 scale = Vector2(1.167, 1)
 
+[node name="MugPlatform" parent="." unique_id=1438665967 instance=ExtResource("6_fwo8h")]
+position = Vector2(158, 638)
+
 [node name="MugPlatform2" parent="." unique_id=1557028792 instance=ExtResource("6_fwo8h")]
-position = Vector2(378, 910)
+position = Vector2(259, 638)
 
 [node name="MugPlatform3" parent="." unique_id=402447073 instance=ExtResource("6_fwo8h")]
-position = Vector2(479, 910)
+position = Vector2(360, 638)
 
 [node name="Disposal" type="Area2D" parent="." unique_id=594393121 groups=["drain"]]
 position = Vector2(86, 883)
@@ -139,7 +145,7 @@ shape = SubResource("RectangleShape2D_4xup4")
 position = Vector2(-23, -28)
 
 [node name="WaterDispenser" parent="." unique_id=1750001182 instance=ExtResource("4_fwo8h")]
-position = Vector2(63, 688)
+position = Vector2(54, 502)
 ingredient = &"water"
 
 [node name="Body" parent="WaterDispenser" index="0" unique_id=2066257116]
@@ -152,17 +158,21 @@ scale = Vector2(1, 1)
 texture = ExtResource("10_4xup4")
 
 [node name="MilkDispenser" parent="." unique_id=1057997630 instance=ExtResource("4_fwo8h")]
-position = Vector2(198, 688)
+position = Vector2(157, 502)
 ingredient = &"milk"
 
 [node name="Body" parent="MilkDispenser" index="0" unique_id=2066257116]
+position = Vector2(-0.5, -148.5)
 texture = ExtResource("6_y3cke")
 offset = Vector2(0, -7.5)
 
 [node name="Stream" parent="MilkDispenser" index="2" unique_id=1678986592]
-position = Vector2(0, -75)
+position = Vector2(-0.5, -68)
 scale = Vector2(1, 1)
 texture = ExtResource("11_xoxr7")
+
+[node name="Spigot" parent="MilkDispenser" index="3" unique_id=111297807]
+position = Vector2(-0.5, -116)
 
 [node name="Mugs" type="Node2D" parent="." unique_id=771885564]
 z_index = 1
@@ -176,7 +186,7 @@ mugs_container = NodePath("../Mugs")
 cust_slot = NodePath("../MugPlatformCustSlot")
 
 [node name="CustomerMugPos" type="Marker2D" parent="CustManager" unique_id=1355235472]
-position = Vector2(470, 760)
+position = Vector2(469, 624)
 
 [node name="Screen" type="Sprite2D" parent="." unique_id=443387338]
 position = Vector2(309, 285)
@@ -207,57 +217,6 @@ texture = ExtResource("15_dijyg")
 centered = false
 offset = Vector2(3, 5)
 
-[node name="DevLabels" type="Node2D" parent="." unique_id=969278903]
-
-[node name="Label" type="Label" parent="DevLabels" unique_id=382166485]
-offset_left = 446.0
-offset_top = 663.0
-offset_right = 486.0
-offset_bottom = 686.0
-text = "cust"
-
-[node name="Label2" type="Label" parent="DevLabels" unique_id=1608202139]
-offset_left = 41.0
-offset_top = 448.0
-offset_right = 86.0
-offset_bottom = 471.0
-text = "water"
-
-[node name="Label3" type="Label" parent="DevLabels" unique_id=762165349]
-offset_left = 185.0
-offset_top = 447.0
-offset_right = 225.0
-offset_bottom = 470.0
-text = "milk"
-
-[node name="Label4" type="Label" parent="DevLabels" unique_id=1193795015]
-offset_left = 20.0
-offset_top = 216.0
-offset_right = 64.0
-offset_bottom = 239.0
-text = "sugar"
-
-[node name="Label5" type="Label" parent="DevLabels" unique_id=2115436054]
-offset_left = 157.0
-offset_top = 225.0
-offset_right = 202.0
-offset_bottom = 248.0
-text = "cocoa"
-
-[node name="Label6" type="Label" parent="DevLabels" unique_id=64790489]
-offset_left = 256.0
-offset_top = 110.0
-offset_right = 309.0
-offset_bottom = 133.0
-text = "teabag"
-
-[node name="Label7" type="Label" parent="DevLabels" unique_id=1985860668]
-offset_left = 411.0
-offset_top = 106.0
-offset_right = 464.0
-offset_bottom = 129.0
-text = "stirstraw"
-
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1222145763]
 stream = SubResource("AudioStreamSynchronized_myp84")
 autoplay = true
@@ -265,9 +224,9 @@ script = ExtResource("17_fd3k8")
 music_stage = 2
 fade_duration = 5.0
 
-[editable path="CocoaSource"]
-[editable path="SugarSource"]
-[editable path="TeabagSource"]
-[editable path="StirStrawSource"]
+[editable path="Shelves/CocoaSource"]
+[editable path="Shelves/SugarSource"]
+[editable path="Shelves/TeabagSource"]
+[editable path="Shelves/StirStrawSource"]
 [editable path="WaterDispenser"]
 [editable path="MilkDispenser"]
