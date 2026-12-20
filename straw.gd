@@ -64,7 +64,7 @@ func _process(delta: float) -> void:
 
 	var diff = rotation - last_rot
 	sprite.rotation = sprite.rotation - diff
-	sprite.rotation = lerpf(0.0, sprite.rotation, pow(0.0000001, delta))
+	sprite.rotation = lerpf(0.0, sprite.rotation, pow(1e-7, delta))
 
 
 	pass

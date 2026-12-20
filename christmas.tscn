@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://b2ns8mqxduc0a" path="res://water_dispenser.png" id="5_eg718"]
 [ext_resource type="PackedScene" uid="uid://co3x3114mn2os" path="res://ingredient_source.tscn" id="5_tkox0"]
 [ext_resource type="PackedScene" uid="uid://ddi78ey7n16i" path="res://mug_platform.tscn" id="6_fwo8h"]
+[ext_resource type="Texture2D" uid="uid://c5kc52w3v3kde" path="res://straw_shelf.png" id="6_ikygu"]
 [ext_resource type="Texture2D" uid="uid://b5h5ky3dmlli2" path="res://milk_dispenser.png" id="6_y3cke"]
 [ext_resource type="Script" uid="uid://dhtodsen22v17" path="res://cust_manager.gd" id="7_4io08"]
 [ext_resource type="Script" uid="uid://gk7bq4mjgmdi" path="res://screen_text.gd" id="7_eh88d"]
@@ -38,6 +39,7 @@ texture = ExtResource("3_y3cke")
 position = Vector2(430, 195)
 ingredient = &"stirstraw"
 held_items_container = NodePath("../HeldItems")
+texture = ExtResource("6_ikygu")
 
 [node name="MugPlatform" parent="." unique_id=1438665967 instance=ExtResource("6_fwo8h")]
 position = Vector2(277, 910)
@@ -89,9 +91,6 @@ offset_right = 331.0
 offset_bottom = 391.0
 script = ExtResource("7_eh88d")
 
-[editable path="WaterDispenser"]
-[editable path="MilkDispenser"]
-
 [node name="DevLabels" type="Node2D" parent="." unique_id=969278903]
 
 [node name="Label" type="Label" parent="DevLabels" unique_id=382166485]
@@ -142,3 +141,6 @@ offset_top = 106.0
 offset_right = 464.0
 offset_bottom = 129.0
 text = "stirstraw"
+
+[editable path="WaterDispenser"]
+[editable path="MilkDispenser"]

@@ -5,13 +5,13 @@
 [ext_resource type="Script" uid="uid://b02wfqutojs2s" path="res://straw.gd" id="3_5yajl"]
 [ext_resource type="Script" uid="uid://3g3v6odeitmx" path="res://mug_opening.gd" id="3_q1wmn"]
 [ext_resource type="Script" uid="uid://wyepifx1rvoy" path="res://draggable.gd" id="4_5yajl"]
-[ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="4_ukodm"]
+[ext_resource type="Texture2D" uid="uid://drgwfuq3isc05" path="res://straw.png" id="4_q1wmn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bbx12"]
 size = Vector2(84, 78)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rbfcg"]
-size = Vector2(20, 39.764374)
+size = Vector2(20, 48.166603)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eh88d"]
 size = Vector2(74, 48)
@@ -43,12 +43,11 @@ enabled = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Visuals/Straw" unique_id=282736557]
 z_index = -2
-scale = Vector2(0.03125, 0.660245)
-texture = ExtResource("4_ukodm")
-offset = Vector2(0, -64)
+texture = ExtResource("4_q1wmn")
+offset = Vector2(0, -50)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Visuals/Straw" unique_id=1557243196]
-position = Vector2(0, -73.88219)
+position = Vector2(0, -78.08332)
 scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_rbfcg")
 debug_color = Color(0.8601975, 0.36269084, 9.62615e-07, 0.41960785)
