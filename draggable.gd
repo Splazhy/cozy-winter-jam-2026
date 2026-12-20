@@ -11,14 +11,17 @@ signal drag_ended
 
 var dragging := false
 var grab_offset := Vector2.ZERO
-var enabled := true
+@export var enabled := true
 
 @onready var parent: CollisionObject2D = get_parent()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	parent.input_event.connect(_on_input_event)
-	parent.mouse_entered.connect(func(): CursorSwitcher.append(hover_cursor, CursorSwitcher.CursorPrecedence.Hovering))
+	parent.mouse_entered.connect(func():
+		if enabled:
+			CursorSwitcher.append(hover_cursor, CursorSwitcher.CursorPrecedence.Hovering)
+	)
 	parent.mouse_exited.connect(func(): CursorSwitcher.pop(CursorSwitcher.CursorPrecedence.Hovering))
 
 	if start_held:

@@ -6,24 +6,34 @@ class_name Dispenser extends Node2D
 @onready var mug_platform: MugPlatform = $MugPlatform
 @onready var spigot_grabbable: Draggable = $Spigot/Draggable
 @onready var spigot_sprite: AnimatedSprite2D = %SpigotSprite
-
-var dispensing_to: Mug = null:
-	set(value):
-		dispensing_to = value
-		if value == null:
-			spigot_grabbable.hover_cursor = Input.CURSOR_FORBIDDEN
-			spigot_grabbable.dragging_cursor = Input.CURSOR_FORBIDDEN
-		else:
-			spigot_grabbable.hover_cursor = Input.CURSOR_POINTING_HAND
-			spigot_grabbable.dragging_cursor = Input.CURSOR_POINTING_HAND
+var dispensing_to: Mug = null
 var running := false
 
 func _ready() -> void:
 	spigot_sprite.play("close")
 	spigot_grabbable.drag_started.connect(dispense)
-	mug_platform.mug_placed.connect(func(mug: Mug): dispensing_to = mug)
-	mug_platform.mug_removed.connect(func(_mug: Mug): dispensing_to = null)
+	mug_platform.mug_placed.connect(func(mug: Mug):
+		_update_cursor()
+		mug.contents_changed.connect(_on_mug_contents_changed)
+	)
+	mug_platform.mug_removed.connect(func(mug: Mug):
+		_update_cursor()
+		mug.contents_changed.disconnect(_on_mug_contents_changed)
+	)
+	_update_cursor()
 
+func _on_mug_contents_changed():
+	_update_cursor()
+
+func _update_cursor():
+	spigot_grabbable.enabled = mug_platform.occupant != null
+
+	if mug_platform.occupant and not dispensing_to and mug_platform.occupant.can_accept(ingredient):
+		spigot_grabbable.hover_cursor = Input.CURSOR_POINTING_HAND
+		spigot_grabbable.dragging_cursor = Input.CURSOR_POINTING_HAND
+	else:
+		spigot_grabbable.hover_cursor = Input.CURSOR_FORBIDDEN
+		spigot_grabbable.dragging_cursor = Input.CURSOR_FORBIDDEN
 
 func dispense():
 	if mug_platform.occupant and not dispensing_to and mug_platform.occupant.can_accept(ingredient):
@@ -32,6 +42,7 @@ func dispense():
 		stream.visible = true
 		stream.scale.x = fill_strength * stream_original_scale.x
 		spigot_sprite.play("open")
+		_update_cursor()
 		await dispensing_to.fill_finished
 		end_dispensing()
 
@@ -40,5 +51,5 @@ func end_dispensing():
 	if dispensing_to:
 		spigot_sprite.play("close")
 		dispensing_to.accept(ingredient)
-		dispensing_to = null  # Kiwi: ???
+		dispensing_to = null
 		stream.visible = false

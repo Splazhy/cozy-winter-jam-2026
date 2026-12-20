@@ -33,9 +33,11 @@ func clear():
 
 
 signal fill_finished
+signal contents_changed
 
 @onready var visuals: Node2D = $Visuals
 @onready var sprite: MugSprite = %MugSprite
+@onready var straw: Straw = %Straw
 
 @export var decal := MugSprite.MugDecal.NONE:
 	set(value):
@@ -52,8 +54,14 @@ signal fill_finished
 
 func _ready() -> void:
 	draggable.drag_ended.connect(_on_drag_ended)
-	draggable.drag_started.connect(func(): sprite.adjust_z_order(false))
-	draggable.drag_ended.connect(func(): sprite.adjust_z_order(true))
+	draggable.drag_started.connect(func():
+		sprite.adjust_z_order(false)
+		straw.adjust_z_order(false)
+		)
+	draggable.drag_ended.connect(func():
+		sprite.adjust_z_order(true)
+		straw.adjust_z_order(true)
+		)
 	mouse_entered.connect(func(): Mug.last_hovered = self)
 	tree_exited.connect(func():
 		if Mug.last_hovered == self:
@@ -64,7 +72,7 @@ func _process(delta: float) -> void:
 	var last_gpos = global_position
 	if draggable.dragging:
 		global_position = draggable.get_target_position()
-	elif leave_pos:
+	elif leave_pos != null:
 		global_position = leave_pos
 	elif platform:
 		global_position = platform.global_position
@@ -193,11 +201,14 @@ func matches_order() -> bool:
 	
 	return true
 
+func milk_would_splash():
+	return not (filled == "none" and get_current_route() == "none")
+
 func fill_amt_for(ingredient: StringName) -> float:
 	if not can_accept(ingredient):
 		return 0
 
-	if filled != "none" and ingredient == "milk":
+	if milk_would_splash() and ingredient == "milk":
 		return 0.1
 	else:
 		return 1
@@ -261,7 +272,7 @@ func accept(ingredient: StringName) -> bool:
 
 	match ingredient:
 		"milk":
-			if filled == "none":
+			if not milk_would_splash():
 				filled = "milk"
 			else:
 				milk_splashes += 1
@@ -287,6 +298,7 @@ func accept(ingredient: StringName) -> bool:
 		needs_stir = true
 
 	print_mug_state()
+	contents_changed.emit()
 	return true
 
 func leave(to: Vector2):

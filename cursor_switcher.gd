@@ -1,4 +1,4 @@
-extends Node
+class_name CursorSwitcherClass extends Node
 
 # First = Greater precedence
 enum CursorPrecedence {
