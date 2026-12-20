@@ -23,6 +23,7 @@ shape = SubResource("RectangleShape2D_bbx12")
 [node name="Visuals" type="Node2D" parent="." unique_id=782722451]
 
 [node name="MugSprite" parent="Visuals" unique_id=1670222459 instance=ExtResource("2_qelyg")]
+unique_name_in_owner = true
 position = Vector2(0, -24)
 
 [node name="MugOpening" type="Area2D" parent="." unique_id=1555606549 groups=["mug_opening"]]

@@ -4,6 +4,20 @@ class_name Mug extends Area2D
 var platform: MugPlatform
 
 @onready var visuals: Node2D = $Visuals
+@onready var sprite: MugSprite = %MugSprite
+
+@export var decal := MugSprite.MugDecal.NONE:
+	set(value):
+		if value == decal:
+			return
+		decal = value
+		(func(): sprite.decal = value).call_deferred()
+@export var liquid_fill := 0.0:
+	set(value):
+		if value == liquid_fill:
+			return
+		liquid_fill = value
+		(func(): sprite.liquid_fill = value).call_deferred()
 
 func _ready() -> void:
 	draggable.drag_ended.connect(_on_drag_ended)
