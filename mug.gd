@@ -185,6 +185,9 @@ func _on_drag_ended():
 		best_platform.place(self)
 	
 	if drain:
+		var was_not_empty = filled != "none" or sugar > 0 or has_cocoa or has_teabag or milk_splashes > 0
+		if(was_not_empty):
+			Sfx.play(&"trash")
 		clear()
 		contents_changed.emit()
 
