@@ -1,47 +1,60 @@
 [gd_scene format=3 uid="uid://bprxle2ut26xg"]
 
-[ext_resource type="Script" uid="uid://daokqe1x20tig" path="res://dispenser.gd" id="1_s6y45"]
+[ext_resource type="Texture2D" uid="uid://1y5maa3lv6hp" path="res://espresso_machine_base.png" id="1_6rado"]
+[ext_resource type="Script" uid="uid://cspij126u48j6" path="res://espresso_machine.gd" id="1_imtj2"]
 [ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="2_6rado"]
 [ext_resource type="PackedScene" uid="uid://ddi78ey7n16i" path="res://mug_platform.tscn" id="3_imtj2"]
-[ext_resource type="Texture2D" uid="uid://bn7jcpm7wjb47" path="res://spigot.png" id="4_1mtpv"]
+[ext_resource type="Texture2D" uid="uid://d0bruem2d54dt" path="res://espresso_machine_lever.png" id="4_imtj2"]
+[ext_resource type="Texture2D" uid="uid://ba5g8g24n1lbu" path="res://espresso_machine_lever_handle.png" id="5_1mtpv"]
 [ext_resource type="Script" uid="uid://wyepifx1rvoy" path="res://draggable.gd" id="5_4b16l"]
+[ext_resource type="Script" uid="uid://v0r5eu4glgvr" path="res://pressure_gauge.gd" id="8_4b16l"]
+[ext_resource type="Script" uid="uid://dus7h0mctmmi5" path="res://time_gauge.gd" id="8_4ub68"]
+[ext_resource type="Texture2D" uid="uid://2rvjtp4jd3ss" path="res://radial_gauge_bg.png" id="9_1yf4n"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_eg718"]
-size = Vector2(32, 52)
+[sub_resource type="CircleShape2D" id="CircleShape2D_s6y45"]
+radius = 15.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_u2305"]
-atlas = ExtResource("4_1mtpv")
-region = Rect2(0, 0, 34, 53)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q1wmn"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 6
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xn2iu"]
-atlas = ExtResource("4_1mtpv")
-region = Rect2(34, 0, 34, 53)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5yajl"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 1, 1, 0.4)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 6
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_kdlt2"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_u2305")
-}],
-"loop": 1,
-"name": &"close",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xn2iu")
-}],
-"loop": 1,
-"name": &"open",
-"speed": 5.0
-}]
+[sub_resource type="Theme" id="Theme_1mtpv"]
+ProgressBar/styles/background = SubResource("StyleBoxFlat_q1wmn")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_5yajl")
 
-[node name="Dispenser" type="Node2D" unique_id=1750001182]
-script = ExtResource("1_s6y45")
+[sub_resource type="Gradient" id="Gradient_1yf4n"]
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_c4tdw"]
+gradient = SubResource("Gradient_1yf4n")
+width = 39
+
+[node name="EspressoMachine" type="Node2D" unique_id=1750001182]
+script = ExtResource("1_imtj2")
 
 [node name="Body" type="Sprite2D" parent="." unique_id=2066257116]
-position = Vector2(0, -149)
-texture = ExtResource("2_6rado")
+position = Vector2(-0.5, -149)
+texture = ExtResource("1_6rado")
 
 [node name="MugPlatform" parent="." unique_id=1438665967 instance=ExtResource("3_imtj2")]
 
@@ -51,23 +64,90 @@ position = Vector2(0, -55)
 scale = Vector2(0.1875, 0.9375)
 texture = ExtResource("2_6rado")
 
-[node name="Spigot" type="Area2D" parent="." unique_id=111297807]
+[node name="Lever" type="Node2D" parent="." unique_id=269047774]
 z_index = 2
-position = Vector2(0, -116)
-collision_mask = 0
-monitoring = false
-monitorable = false
+position = Vector2(0, -192)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Spigot" unique_id=931656418]
-shape = SubResource("RectangleShape2D_eg718")
+[node name="Rod" type="Sprite2D" parent="Lever" unique_id=2104668012]
+texture = ExtResource("4_imtj2")
+offset = Vector2(0, -28)
 
-[node name="SpigotSprite" type="AnimatedSprite2D" parent="Spigot" unique_id=1463635993]
-unique_name_in_owner = true
-sprite_frames = SubResource("SpriteFrames_kdlt2")
-animation = &"close"
+[node name="Handle" type="Area2D" parent="Lever" unique_id=904283128]
+position = Vector2(0, -55)
 
-[node name="Draggable" type="Node" parent="Spigot" unique_id=961271452]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lever/Handle" unique_id=2128172513]
+shape = SubResource("CircleShape2D_s6y45")
+
+[node name="Sprite2D" type="Sprite2D" parent="Lever/Handle" unique_id=1833534697]
+texture = ExtResource("5_1mtpv")
+
+[node name="Draggable" type="Node" parent="Lever/Handle" unique_id=961271452]
 script = ExtResource("5_4b16l")
 hover_cursor = 8
 dragging_cursor = 8
 metadata/_custom_type_script = "uid://wyepifx1rvoy"
+
+[node name="Gauges" type="Node2D" parent="." unique_id=53390013]
+position = Vector2(-44, -113)
+
+[node name="TimeGauge" type="ProgressBar" parent="Gauges" unique_id=1093786550]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(-1, 10)
+offset_right = 88.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme = SubResource("Theme_1mtpv")
+max_value = 1.0
+show_percentage = false
+script = ExtResource("8_4ub68")
+
+[node name="Green" type="ColorRect" parent="Gauges/TimeGauge" unique_id=1155137721]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 16.0
+offset_right = 40.0
+offset_bottom = 10.0
+color = Color(0, 0.75, 0, 1)
+
+[node name="PressureGauge" type="Node2D" parent="Gauges" unique_id=667742775]
+unique_name_in_owner = true
+position = Vector2(4, -23)
+script = ExtResource("8_4b16l")
+
+[node name="Bg" type="TextureProgressBar" parent="Gauges/PressureGauge" unique_id=1954910898]
+offset_left = -16.999992
+offset_top = -17.0
+offset_right = 105.00001
+offset_bottom = 105.0
+scale = Vector2(0.275, 0.275)
+max_value = 1.0
+step = 0.0
+value = 1.0
+fill_mode = 4
+radial_initial_angle = 230.0
+radial_fill_degrees = 260.0
+texture_progress = ExtResource("9_1yf4n")
+tint_progress = Color(0, 0, 0, 0.27450982)
+
+[node name="Green" type="TextureProgressBar" parent="Gauges/PressureGauge" unique_id=1995768876]
+offset_left = -17.0
+offset_top = -17.0
+offset_right = 105.00001
+offset_bottom = 105.0
+scale = Vector2(0.275, 0.275)
+max_value = 1.0
+step = 0.0
+value = 1.0
+fill_mode = 4
+radial_fill_degrees = 88.3
+texture_progress = ExtResource("9_1yf4n")
+tint_progress = Color(0.06999999, 1, 0.17850012, 0.4862745)
+
+[node name="Needle" type="Node2D" parent="Gauges/PressureGauge" unique_id=1471364227]
+position = Vector2(7.6293945e-06, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Gauges/PressureGauge/Needle" unique_id=394005304]
+position = Vector2(5.1801493e-07, -7.1492004)
+rotation = -1.5707964
+scale = Vector2(0.3922667, 1)
+texture = SubResource("GradientTexture1D_c4tdw")
