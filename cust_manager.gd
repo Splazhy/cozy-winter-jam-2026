@@ -1,5 +1,9 @@
 extends Node
 
+signal customer_picked_up(total: int)
+
+var picked_up_count := 0
+
 @export var mug_scene: PackedScene
 @export var mugs_container: Node2D
 @export var cust_slot: MugPlatform
@@ -73,4 +77,6 @@ func request_pickup() -> bool:
 	
 	cust_slot.occupant.leave(customer_mug_pos.global_position)
 	Sfx.play("correct", 5)
+	picked_up_count += 1
+	customer_picked_up.emit(picked_up_count)
 	return true

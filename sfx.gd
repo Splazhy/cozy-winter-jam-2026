@@ -13,6 +13,8 @@ const SOUNDS := {
 	&"powder" : [preload("res://powder.wav")],
 	&"correct" : [preload("res://correct.wav")],
 	&"order" : [preload("res://order.wav")],
+	&"lever" : [preload("res://lever.wav")],
+	&"smack" : [preload("res://smack.wav")],
 }
 
 func play(sound: StringName, volume_db := 0.0, pitch_adjust := 0.11) -> void:
