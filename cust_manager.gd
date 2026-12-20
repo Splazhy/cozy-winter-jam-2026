@@ -70,5 +70,5 @@ func request_pickup() -> bool:
 		return false
 	
 	cust_slot.occupant.leave(customer_mug_pos.global_position)
-
+	Sfx.play("correct", 5)
 	return true
