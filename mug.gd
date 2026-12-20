@@ -36,6 +36,7 @@ var has_teabag := false:
 var tea_steeped := false
 var tea_bitter := false # requires tea_steeped == true
 var tea_steep_time := 0.0
+var coffee_bad := false
 
 func clear():
 	filled = "none"
@@ -49,6 +50,7 @@ func clear():
 	tea_steeped = false
 	tea_bitter = false
 	tea_steep_time = 0.0
+	coffee_bad = false
 	mug_sprite.clear()
 
 signal fill_finished
@@ -288,6 +290,8 @@ func status_text() -> String:
 		blocker_states_parts.append("Too sweet")
 	if tea_bitter:
 		blocker_states_parts.append("Too bitter")
+	if coffee_bad:
+		blocker_states_parts.append("Bad shot")
 	if not order.milk_splash and 0 < milk_splashes:
 		blocker_states_parts.append("Too milky")
 	if not drink_type_matches_order() and (get_current_route() != "none" or (order.drink == "coffee" and filled != "none")):
@@ -316,7 +320,7 @@ func drink_type_matches_order() -> bool:
 func matches_order() -> bool:
 	if not drink_type_matches_order():
 		return false
-	if filled == "none" or needs_stir or has_teabag or tea_bitter:
+	if filled == "none" or needs_stir or has_teabag or tea_bitter or coffee_bad:
 		return false
 	if sugar != order.sugar:
 		return false

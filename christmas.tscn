@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://4hmcvnhja0n2" path="res://milk_stream.png" id="11_xoxr7"]
 [ext_resource type="Texture2D" uid="uid://cj0s3px0s3cyu" path="res://big_ass_screen.png" id="13_77t6c"]
 [ext_resource type="AudioStream" uid="uid://cxnsqw2rlqr77" path="res://music_base.ogg" id="14_6b8bt"]
+[ext_resource type="PackedScene" uid="uid://bprxle2ut26xg" path="res://espresso_machine.tscn" id="14_yokma"]
 [ext_resource type="Shader" uid="uid://djrbfk6jq236p" path="res://texture_scroll.gdshader" id="15_6b8bt"]
 [ext_resource type="Texture2D" uid="uid://cxr3jvm5xb4y6" path="res://screen_filter.png" id="15_dijyg"]
 [ext_resource type="AudioStream" uid="uid://cfplwd41kvjqr" path="res://music_warm.ogg" id="15_myp84"]
@@ -174,6 +175,9 @@ texture = ExtResource("11_xoxr7")
 
 [node name="Spigot" parent="MilkDispenser" index="3" unique_id=111297807]
 position = Vector2(-0.5, -116)
+
+[node name="EspressoMachine" parent="." unique_id=482362644 instance=ExtResource("14_yokma")]
+position = Vector2(258, 502)
 
 [node name="Mugs" type="Node2D" parent="." unique_id=771885564]
 z_index = 1

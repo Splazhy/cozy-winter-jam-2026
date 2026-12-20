@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bprxle2ut26xg"]
+
+[ext_resource type="Script" uid="uid://daokqe1x20tig" path="res://dispenser.gd" id="1_s6y45"]
+[ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="2_6rado"]
+[ext_resource type="PackedScene" uid="uid://ddi78ey7n16i" path="res://mug_platform.tscn" id="3_imtj2"]
+[ext_resource type="Texture2D" uid="uid://bn7jcpm7wjb47" path="res://spigot.png" id="4_1mtpv"]
+[ext_resource type="Script" uid="uid://wyepifx1rvoy" path="res://draggable.gd" id="5_4b16l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eg718"]
+size = Vector2(32, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2305"]
+atlas = ExtResource("4_1mtpv")
+region = Rect2(0, 0, 34, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xn2iu"]
+atlas = ExtResource("4_1mtpv")
+region = Rect2(34, 0, 34, 53)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kdlt2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u2305")
+}],
+"loop": 1,
+"name": &"close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xn2iu")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}]
+
+[node name="Dispenser" type="Node2D" unique_id=1750001182]
+script = ExtResource("1_s6y45")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=2066257116]
+position = Vector2(0, -149)
+texture = ExtResource("2_6rado")
+
+[node name="MugPlatform" parent="." unique_id=1438665967 instance=ExtResource("3_imtj2")]
+
+[node name="Stream" type="Sprite2D" parent="." unique_id=1678986592]
+visible = false
+position = Vector2(0, -55)
+scale = Vector2(0.1875, 0.9375)
+texture = ExtResource("2_6rado")
+
+[node name="Spigot" type="Area2D" parent="." unique_id=111297807]
+z_index = 2
+position = Vector2(0, -116)
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spigot" unique_id=931656418]
+shape = SubResource("RectangleShape2D_eg718")
+
+[node name="SpigotSprite" type="AnimatedSprite2D" parent="Spigot" unique_id=1463635993]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_kdlt2")
+animation = &"close"
+
+[node name="Draggable" type="Node" parent="Spigot" unique_id=961271452]
+script = ExtResource("5_4b16l")
+hover_cursor = 8
+dragging_cursor = 8
+metadata/_custom_type_script = "uid://wyepifx1rvoy"
