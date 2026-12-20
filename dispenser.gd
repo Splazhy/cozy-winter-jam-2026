@@ -43,7 +43,7 @@ func dispense():
 		var fill_strength = mug_platform.occupant.start_pour(ingredient)
 		dispensing_to = mug_platform.occupant
 		stream.visible = true
-		stream.scale.x = fill_strength * stream_original_scale.x
+		stream.scale.x = fill_strength * (0.25 if stream_original_scale.x < 0.5 else 1.0)
 		spigot_sprite.play("open")
 		Sfx.play(&"dispensing")
 		_update_cursor()
