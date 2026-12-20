@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gl5oary4p5bn"
-path="res://.godot/imported/water_dispose.png-46b1c57366e97dc5c29c677113e701dc.ctex"
+uid="uid://1p8aro628iyc"
+path="res://.godot/imported/dispose.png-c040f35542b47a86205bc188f30d0788.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://water_dispose.png"
-dest_files=["res://.godot/imported/water_dispose.png-46b1c57366e97dc5c29c677113e701dc.ctex"]
+source_file="res://dispose.png"
+dest_files=["res://.godot/imported/dispose.png-c040f35542b47a86205bc188f30d0788.ctex"]
 
 [params]
 
