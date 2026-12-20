@@ -4,6 +4,9 @@ static var last_hovered: Mug = null
 
 @onready var draggable: Draggable = $Draggable
 @onready var mug_sprite: MugSprite = $Visuals/MugSprite
+@onready var visuals: Node2D = $Visuals
+@onready var sprite: MugSprite = %MugSprite
+@onready var straw: Straw = %Straw
 var platform: MugPlatform
 var order: Order
 var leave_pos = null
@@ -15,7 +18,11 @@ var milk_splashes := 0
 var sugar := 0
 var has_cocoa := false
 var needs_stir := false
-var has_stirstraw := false
+var has_stirstraw := false:
+	set(value):
+		has_stirstraw = value
+		straw.enabled = value
+
 var has_teabag := false
 var tea_steeped := false
 var tea_bitter := false # requires tea_steeped == true
@@ -34,10 +41,6 @@ func clear():
 
 signal fill_finished
 signal contents_changed
-
-@onready var visuals: Node2D = $Visuals
-@onready var sprite: MugSprite = %MugSprite
-@onready var straw: Straw = %Straw
 
 @export var decal := MugSprite.MugDecal.NONE:
 	set(value):
