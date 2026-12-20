@@ -37,6 +37,7 @@ signal contents_changed
 
 @onready var visuals: Node2D = $Visuals
 @onready var sprite: MugSprite = %MugSprite
+@onready var straw: Straw = %Straw
 
 @export var decal := MugSprite.MugDecal.NONE:
 	set(value):
@@ -53,8 +54,14 @@ signal contents_changed
 
 func _ready() -> void:
 	draggable.drag_ended.connect(_on_drag_ended)
-	draggable.drag_started.connect(func(): sprite.adjust_z_order(false))
-	draggable.drag_ended.connect(func(): sprite.adjust_z_order(true))
+	draggable.drag_started.connect(func():
+		sprite.adjust_z_order(false)
+		straw.adjust_z_order(false)
+		)
+	draggable.drag_ended.connect(func():
+		sprite.adjust_z_order(true)
+		straw.adjust_z_order(true)
+		)
 	mouse_entered.connect(func(): Mug.last_hovered = self)
 	tree_exited.connect(func():
 		if Mug.last_hovered == self:

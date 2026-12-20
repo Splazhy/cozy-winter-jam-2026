@@ -11,7 +11,7 @@ signal drag_ended
 
 var dragging := false
 var grab_offset := Vector2.ZERO
-var enabled := true
+@export var enabled := true
 
 @onready var parent: CollisionObject2D = get_parent()
 
