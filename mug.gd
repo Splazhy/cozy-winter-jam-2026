@@ -21,6 +21,8 @@ var platform: MugPlatform
 
 func _ready() -> void:
 	draggable.drag_ended.connect(_on_drag_ended)
+	draggable.drag_started.connect(func(): sprite.adjust_z_order(false))
+	draggable.drag_ended.connect(func(): sprite.adjust_z_order(true))
 
 func _process(delta: float) -> void:
 	var last_gpos = global_position

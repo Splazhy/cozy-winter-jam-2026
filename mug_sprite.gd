@@ -85,3 +85,16 @@ const LIQUID_SPRITE_SIZE = Vector2(54, 8)
 		(func():
 			$Liquid.offset.y = lerp(50, 0, liquid_fill)
 		).call_deferred()
+
+
+func adjust_z_order(fake_depth: bool):
+	$Liquid.z_as_relative = fake_depth
+	$Back.z_as_relative = fake_depth
+	if fake_depth:
+		self.z_index = 0
+		$Liquid.z_index = -2
+		$Back.z_index = -3
+	else:
+		self.z_index = 5
+		$Liquid.z_index = 4
+		$Back.z_index = 3

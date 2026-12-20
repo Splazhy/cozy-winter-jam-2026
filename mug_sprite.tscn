@@ -20,13 +20,11 @@ script = ExtResource("1_l42sb")
 
 [node name="Back" type="Sprite2D" parent="." unique_id=1033887307]
 z_index = -2
-z_as_relative = false
 position = Vector2(0, -34.5)
 texture = ExtResource("3_6rvxr")
 
 [node name="Liquid" type="Sprite2D" parent="." unique_id=876424108]
 z_index = -1
-z_as_relative = false
 position = Vector2(0, -33)
 texture = SubResource("AtlasTexture_de0yd")
 offset = Vector2(0, 50)
