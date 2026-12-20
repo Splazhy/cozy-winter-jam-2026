@@ -22,5 +22,5 @@ func _on_input_event(viewport: Viewport, event: InputEvent, _shape_idx: int) -> 
 			spoon.ingredient = self.ingredient
 			spoon.global_position = get_global_mouse_position()
 			held_items_container.add_child(spoon)
-			Sfx.play("cocoa")
+			Sfx.play("cocoa", 4)
 			viewport.set_input_as_handled()

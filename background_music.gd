@@ -4,8 +4,8 @@ enum Stage {BASE, WARM, JOLLY}
 
 const VOLUME_TARGET_MAP: Dictionary[Stage, Array] = {
 	Stage.BASE: [1.0, 0.0, 0.0],
-	Stage.WARM: [1.0, 1.0, 0.0],
-	Stage.JOLLY: [1.0, 1.0, 1.0],
+	Stage.WARM: [1.0, 0.8, 0.0],
+	Stage.JOLLY: [1.0, 0.8, 0.5],
 }
 
 @export var music_stage := Stage.BASE:

@@ -74,7 +74,7 @@ func _ready() -> void:
 		straw.adjust_z_order(true)
 		)
 	draggable.drag_started.connect(func(): 
-		Sfx.play("grab")
+		Sfx.play("grab", -4)
 		)
 	mouse_entered.connect(func(): Mug.last_hovered = self)
 	tree_exited.connect(func():
@@ -350,7 +350,7 @@ func accept(ingredient: StringName) -> bool:
 			has_cocoa = true
 		"sugar":
 			sugar += 1
-			Sfx.play(&"sugar")
+			Sfx.play(&"sugar", 10)
 		"stirstraw":
 			has_stirstraw = true
 		"teabag":

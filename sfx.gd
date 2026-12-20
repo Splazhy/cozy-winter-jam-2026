@@ -11,7 +11,7 @@ const SOUNDS := {
 	&"trash" : [preload("res://trash.wav")]
 }
 
-func play(sound: StringName, volume_db := 0.0, pitch_adjust := 0.08) -> void:
+func play(sound: StringName, volume_db := 0.0, pitch_adjust := 0.11) -> void:
 	var player := AudioStreamPlayer.new()
 	player.stream = SOUNDS[sound].pick_random()
 	player.bus = &"SFX"
