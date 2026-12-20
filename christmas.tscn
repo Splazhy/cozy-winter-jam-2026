@@ -93,6 +93,9 @@ texture = ExtResource("8_xoxr7")
 position = Vector2(0, -26)
 shape = SubResource("RectangleShape2D_4xup4")
 
+[node name="Marker2D" type="Marker2D" parent="Disposal" unique_id=396402104]
+position = Vector2(-23, -28)
+
 [node name="WaterDispenser" parent="." unique_id=1750001182 instance=ExtResource("4_fwo8h")]
 position = Vector2(63, 688)
 ingredient = &"water"
@@ -112,7 +115,7 @@ offset = Vector2(0, -7.5)
 [node name="Mugs" type="Node2D" parent="." unique_id=771885564]
 z_index = 1
 
-[node name="HeldItems" type="Node2D" parent="." unique_id=490209987]
+[node name="HeldItems" type="Node2D" parent="." unique_id=490209987 groups=["held_items"]]
 
 [node name="CustManager" type="Node" parent="." unique_id=1295455738 node_paths=PackedStringArray("mugs_container", "cust_slot")]
 script = ExtResource("7_4io08")

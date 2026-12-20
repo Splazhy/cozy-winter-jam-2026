@@ -141,7 +141,7 @@ joypads/ignore_joypad_on_unfocused_application=true
 2d_physics/layer_3="sources"
 2d_physics/layer_4="mug_targets"
 2d_physics/layer_5="mugs"
-2d_physics/layer_6="stirstraws"
+2d_physics/layer_6="mug_addons"
 
 [physics]
 

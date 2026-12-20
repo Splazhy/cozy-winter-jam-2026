@@ -11,6 +11,7 @@ const SHAPES: Dictionary[StringName, Vector2] = {
 	"cocoa": Vector2(18, 18),
 	"sugar": Vector2(10, 65),
 	"teabag": Vector2(34, 38),
+	"used_teabag": Vector2(19, 91),
 }
 
 # Called when the node enters the scene tree for the first time.

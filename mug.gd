@@ -7,6 +7,7 @@ static var last_hovered: Mug = null
 @onready var visuals: Node2D = $Visuals
 @onready var sprite: MugSprite = %MugSprite
 @onready var straw: Straw = %Straw
+@onready var teabag: Teabag = %Teabag
 @onready var progressbar: ProgressBar = %ProgressBar
 
 const TEA_STEEP_MIN_TIME := 4.0
@@ -28,7 +29,10 @@ var has_stirstraw := false:
 		has_stirstraw = value
 		straw.enabled = value
 
-var has_teabag := false
+var has_teabag := false:
+	set(value):
+		has_teabag = value
+		teabag.enabled = value
 var tea_steeped := false
 var tea_bitter := false # requires tea_steeped == true
 var tea_steep_time := 0.0
@@ -68,12 +72,14 @@ func _ready() -> void:
 	draggable.drag_started.connect(func():
 		sprite.adjust_z_order(false)
 		straw.adjust_z_order(false)
+		teabag.adjust_z_order(false)
 		)
 	draggable.drag_ended.connect(func():
 		sprite.adjust_z_order(true)
 		straw.adjust_z_order(true)
+		teabag.adjust_z_order(true)
 		)
-	draggable.drag_started.connect(func(): 
+	draggable.drag_started.connect(func():
 		Sfx.play("grab", -4)
 		)
 	mouse_entered.connect(func(): Mug.last_hovered = self)
@@ -413,6 +419,15 @@ func stir() -> bool:
 	if get_current_route() == "cocoa":
 		sprite.liquid = MugSprite.LiquidType.COCOA
 	needs_stir = false
+	contents_changed.emit()
+	return true
+
+func can_remove_teabag() -> bool:
+	return has_teabag and tea_steeped
+func remove_teabag() -> bool:
+	if not can_remove_teabag():
+		return false
+	has_teabag = false
 	contents_changed.emit()
 	return true
 
