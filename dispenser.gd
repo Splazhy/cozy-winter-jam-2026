@@ -5,18 +5,22 @@ class_name Dispenser extends Node2D
 @onready var stream_original_scale: Vector2 = stream.scale
 @onready var mug_platform: MugPlatform = $MugPlatform
 @onready var spigot_grabbable: Draggable = $Spigot/Draggable
-var dispensing_to: Mug = null
+var dispensing_to: Mug = null:
+	set(value):
+		dispensing_to = value
+		if value == null:
+			spigot_grabbable.hover_cursor = Input.CURSOR_FORBIDDEN
+			spigot_grabbable.dragging_cursor = Input.CURSOR_FORBIDDEN
+		else:
+			spigot_grabbable.hover_cursor = Input.CURSOR_POINTING_HAND
+			spigot_grabbable.dragging_cursor = Input.CURSOR_POINTING_HAND
 var running := false
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	spigot_grabbable.drag_started.connect(dispense)
-	# spigot_grabbable.drag_ended.connect(end_dispensing)
+	mug_platform.mug_placed.connect(func(mug: Mug): dispensing_to = mug)
+	mug_platform.mug_removed.connect(func(_mug: Mug): dispensing_to = null)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 func dispense():
 	if mug_platform.occupant and not dispensing_to and mug_platform.occupant.can_accept(ingredient):
@@ -27,8 +31,9 @@ func dispense():
 		await dispensing_to.fill_finished
 		end_dispensing()
 
+
 func end_dispensing():
 	if dispensing_to:
 		dispensing_to.accept(ingredient)
-		dispensing_to = null
+		dispensing_to = null  # Kiwi: ???
 		stream.visible = false

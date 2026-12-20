@@ -39,4 +39,6 @@ texture = ExtResource("2_u2305")
 
 [node name="Draggable" type="Node" parent="Spigot" unique_id=961271452]
 script = ExtResource("4_kdlt2")
+hover_cursor = 2
+dragging_cursor = 2
 metadata/_custom_type_script = "uid://wyepifx1rvoy"
