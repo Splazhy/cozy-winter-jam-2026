@@ -4,8 +4,8 @@ enum Stage {BASE, WARM, JOLLY}
 
 const VOLUME_TARGET_MAP: Dictionary[Stage, Array] = {
 	Stage.BASE: [1.0, 0.0, 0.0],
-	Stage.WARM: [1.0, 1.0, 0.0],
-	Stage.JOLLY: [1.0, 1.0, 1.0],
+	Stage.WARM: [1.0, 0.8, 0.0],
+	Stage.JOLLY: [1.0, 0.8, 0.5],
 }
 
 @export var music_stage := Stage.BASE:
@@ -32,7 +32,6 @@ func _ready() -> void:
 # individual layer volume
 func set_layer_volume(layer: Stage, volume: float) -> void:
 	var target_db := linear_to_db(maxf(volume, 1e-4))
-	print(layer, " ", target_db)
 	music_stream.set_sync_stream_volume(layer, target_db)
 
 func get_layer_volume(layer: Stage) -> float:

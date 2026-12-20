@@ -1,10 +1,65 @@
 [gd_scene format=3 uid="uid://diyybxrjw1yy1"]
 
 [ext_resource type="Script" uid="uid://bq1bikbrtliu" path="res://held_ingredient.gd" id="1_vi3k5"]
-[ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="2_pwgld"]
+[ext_resource type="Texture2D" uid="uid://blgcxp77w6evo" path="res://cocoa_spoon.png" id="2_ja0kt"]
 [ext_resource type="Script" uid="uid://wyepifx1rvoy" path="res://draggable.gd" id="3_8jfur"]
+[ext_resource type="Texture2D" uid="uid://drgwfuq3isc05" path="res://straw.png" id="3_ga638"]
+[ext_resource type="Texture2D" uid="uid://0qp74i5wkfb5" path="res://sugar_item.png" id="4_uh1f1"]
+[ext_resource type="Texture2D" uid="uid://2t6whq2hadfp" path="res://tea_item.png" id="5_6f4si"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s62ag"]
+atlas = ExtResource("2_ja0kt")
+region = Rect2(0, 0, 34, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8a8xr"]
+atlas = ExtResource("3_ga638")
+region = Rect2(0, 0, 4, 103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o551a"]
+atlas = ExtResource("4_uh1f1")
+region = Rect2(0, 0, 11, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrw4f"]
+atlas = ExtResource("5_6f4si")
+region = Rect2(0, 0, 34, 39)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g0bpc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s62ag")
+}],
+"loop": 1,
+"name": &"cocoa",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8a8xr")
+}],
+"loop": 1,
+"name": &"stirstraw",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o551a")
+}],
+"loop": 1,
+"name": &"sugar",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xrw4f")
+}],
+"loop": 1,
+"name": &"teabag",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fwo8h"]
+size = Vector2(34, 38)
 
 [node name="HeldIngredient" type="Area2D" unique_id=1579347183]
 z_index = 10
@@ -14,18 +69,12 @@ input_pickable = false
 monitorable = false
 script = ExtResource("1_vi3k5")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=834811775]
-position = Vector2(-13, 0)
-scale = Vector2(0.15625, 0.15625)
-texture = ExtResource("2_pwgld")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=2047068162]
+position = Vector2(-1.9073486e-06, 0)
+sprite_frames = SubResource("SpriteFrames_g0bpc")
+animation = &"teabag"
 
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1946869117]
-position = Vector2(-8.500002, 3.9999995)
-scale = Vector2(0.2890625, 0.054687496)
-texture = ExtResource("2_pwgld")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1574679636]
-position = Vector2(-13, 0)
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1574679636]
 shape = SubResource("RectangleShape2D_fwo8h")
 
 [node name="Draggable" type="Node" parent="." unique_id=1060608771]

@@ -6,10 +6,13 @@ const SOUNDS := {
 	&"sugar" : [preload("res://sugar.wav")],
 	&"cocoa" : [preload("res://cocoa.wav")],
 	&"teabag" : [preload("res://teabag.wav")],
-	&"dispensing" : [preload("res://dispensing.wav")]
+	&"dispensing" : [preload("res://dispensing.wav")],
+	&"place" : [preload("res://place_1.wav"), preload("res://place_2.wav"), preload("res://place_3.wav")],
+	&"trash" : [preload("res://trash.wav")],
+	&"stir" : [preload("res://stir_2.wav"), preload("res://stir_3.wav"), preload("res://stir_4.wav")]
 }
 
-func play(sound: StringName, volume_db := 0.0, pitch_adjust := 0.08) -> void:
+func play(sound: StringName, volume_db := 0.0, pitch_adjust := 0.11) -> void:
 	var player := AudioStreamPlayer.new()
 	player.stream = SOUNDS[sound].pick_random()
 	player.bus = &"SFX"

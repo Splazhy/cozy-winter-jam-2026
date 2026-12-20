@@ -73,8 +73,8 @@ func _ready() -> void:
 		sprite.adjust_z_order(true)
 		straw.adjust_z_order(true)
 		)
-	draggable.drag_started.connect(func():
-		Sfx.play("grab")
+	draggable.drag_started.connect(func(): 
+		Sfx.play("grab", -4)
 		)
 	mouse_entered.connect(func(): Mug.last_hovered = self)
 	tree_exited.connect(func():
@@ -167,6 +167,7 @@ func _pick_drop_target() -> Area2D:
 	return drain
 
 func _on_drag_ended():
+	Sfx.play("place")
 	var drop_target = _pick_drop_target()
 	if drop_target == null: return
 	var best_platform: MugPlatform = drop_target if drop_target is MugPlatform else null
@@ -384,7 +385,7 @@ func accept(ingredient: StringName) -> bool:
 			has_cocoa = true
 		"sugar":
 			sugar += 1
-			Sfx.play(&"sugar")
+			Sfx.play(&"sugar", 10)
 		"stirstraw":
 			has_stirstraw = true
 		"teabag":

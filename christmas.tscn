@@ -207,7 +207,7 @@ text = "stirstraw"
 stream = SubResource("AudioStreamSynchronized_myp84")
 autoplay = true
 script = ExtResource("17_fd3k8")
-music_stage = 1
+music_stage = 2
 fade_duration = 5.0
 
 [editable path="WaterDispenser"]
