@@ -11,7 +11,7 @@ extends Area2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	input_event.connect(_on_input_event)
-	self.mouse_entered.connect(func(): CursorSwitcher.append(Input.CURSOR_CAN_DROP, CursorSwitcher.CursorPrecedence.Hovering))
+	self.mouse_entered.connect(func(): CursorSwitcher.append(Input.CURSOR_DRAG, CursorSwitcher.CursorPrecedence.Hovering))
 	self.mouse_exited.connect(func(): CursorSwitcher.pop(CursorSwitcher.CursorPrecedence.Hovering))
 
 func _on_input_event(viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:

@@ -6,11 +6,11 @@ signal drag_started
 signal drag_ended
 
 @export var start_held := false
-@export var hover_cursor := Input.CURSOR_CAN_DROP:
+@export var hover_cursor := Input.CURSOR_DRAG:
 	set(v):
 		hover_cursor = v
 		_refresh_cursor()
-@export var dragging_cursor := Input.CURSOR_DRAG:
+@export var dragging_cursor := Input.CURSOR_CAN_DROP:
 	set(v):
 		dragging_cursor = v
 		_refresh_cursor()
