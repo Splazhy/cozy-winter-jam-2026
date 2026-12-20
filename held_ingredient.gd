@@ -2,7 +2,16 @@ class_name HeldIngredient extends Area2D
 
 @export var ingredient: StringName
 @onready var draggable: Draggable = $Draggable
+@onready var collision: CollisionShape2D = $CollisionShape
+@onready var sprite: AnimatedSprite2D = $Sprite2D
 @onready var original_pos := global_position
+
+const SHAPES: Dictionary[StringName, Vector2] = {
+	"stirstraw": Vector2(4, 102),
+	"cocoa": Vector2(18, 18),
+	"sugar": Vector2(10, 65),
+	"teabag": Vector2(34, 38),
+}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -12,8 +21,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if draggable.dragging:
 		global_position = draggable.get_target_position()
+		sprite.play(ingredient)
+		collision.shape.size = SHAPES[ingredient]
 	else:
-		global_position = lerp(original_pos, global_position, pow(0.0000001, delta))
+		global_position = lerp(original_pos, global_position, pow(1e-7, delta))
 		if global_position.distance_to(original_pos) < 1.0:
 			queue_free()
 
