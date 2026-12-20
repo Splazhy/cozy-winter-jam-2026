@@ -27,19 +27,19 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h5tw4"]
 resource_local_to_scene = true
-size = Vector2(78, 81.5)
+size = Vector2(87, 81.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1bxfc"]
 resource_local_to_scene = true
-size = Vector2(37, 96)
+size = Vector2(48, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ucfm1"]
 resource_local_to_scene = true
-size = Vector2(54, 72)
+size = Vector2(60, 72)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ascyp"]
 resource_local_to_scene = true
-size = Vector2(37, 132)
+size = Vector2(43, 132)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4xup4"]
 size = Vector2(95, 27)
@@ -64,7 +64,7 @@ script = ExtResource("1_vqafd")
 [node name="Shelves" type="Node2D" parent="." unique_id=66288158]
 
 [node name="CocoaSource" parent="Shelves" unique_id=323125774 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
-position = Vector2(463, 275)
+position = Vector2(55, 618)
 ingredient = &"cocoa"
 held_items_container = NodePath("../../HeldItems")
 
@@ -73,11 +73,11 @@ texture = ExtResource("3_coimm")
 offset = Vector2(0, -29.5)
 
 [node name="CollisionShape2D" parent="Shelves/CocoaSource" index="1" unique_id=1282425532]
-position = Vector2(4, -30.25)
+position = Vector2(-0.5, -30.25)
 shape = SubResource("RectangleShape2D_h5tw4")
 
 [node name="SugarSource" parent="Shelves" unique_id=1037288628 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
-position = Vector2(356, 275)
+position = Vector2(183, 618)
 ingredient = &"sugar"
 held_items_container = NodePath("../../HeldItems")
 
@@ -86,11 +86,11 @@ texture = ExtResource("4_ikygu")
 offset = Vector2(0, -36)
 
 [node name="CollisionShape2D" parent="Shelves/SugarSource" index="1" unique_id=1282425532]
-position = Vector2(-0.5, -38)
+position = Vector2(0, -38)
 shape = SubResource("RectangleShape2D_1bxfc")
 
 [node name="TeabagSource" parent="Shelves" unique_id=684295428 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
-position = Vector2(401, 275)
+position = Vector2(129, 619)
 ingredient = &"teabag"
 held_items_container = NodePath("../../HeldItems")
 
@@ -103,7 +103,7 @@ position = Vector2(0, -27)
 shape = SubResource("RectangleShape2D_ucfm1")
 
 [node name="StirStrawSource" parent="Shelves" unique_id=1905430541 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
-position = Vector2(321, 275)
+position = Vector2(387, 649)
 ingredient = &"stirstraw"
 held_items_container = NodePath("../../HeldItems")
 
@@ -112,7 +112,7 @@ texture = ExtResource("6_ikygu")
 offset = Vector2(0, -53.5)
 
 [node name="CollisionShape2D" parent="Shelves/StirStrawSource" index="1" unique_id=1282425532]
-position = Vector2(-2.5, -55)
+position = Vector2(0.5, -55)
 shape = SubResource("RectangleShape2D_ascyp")
 
 [node name="MugPlatformCustSlot" parent="." unique_id=603623219 instance=ExtResource("6_fwo8h")]
@@ -121,13 +121,13 @@ scale = Vector2(1.167, 1)
 is_customer_slot = true
 
 [node name="MugPlatform" parent="." unique_id=1438665967 instance=ExtResource("6_fwo8h")]
-position = Vector2(158, 638)
+position = Vector2(170, 747)
 
 [node name="MugPlatform2" parent="." unique_id=1557028792 instance=ExtResource("6_fwo8h")]
-position = Vector2(259, 638)
+position = Vector2(271, 747)
 
 [node name="MugPlatform3" parent="." unique_id=402447073 instance=ExtResource("6_fwo8h")]
-position = Vector2(360, 638)
+position = Vector2(372, 747)
 
 [node name="Disposal" type="Area2D" parent="." unique_id=594393121 groups=["drain"]]
 position = Vector2(86, 883)
