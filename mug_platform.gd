@@ -4,6 +4,7 @@ signal mug_placed(mug: Mug)
 signal mug_removed(mug: Mug)
 
 var occupant: Mug = null
+@export var is_customer_slot := false
 
 # mug is nullable, specifying new mug
 func can_accept(_mug: Mug) -> bool:

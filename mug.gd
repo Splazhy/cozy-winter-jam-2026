@@ -186,7 +186,7 @@ func _on_drag_ended():
 	
 	if drain:
 		var was_not_empty = filled != "none" or sugar > 0 or has_cocoa or has_teabag or milk_splashes > 0
-		if(was_not_empty):
+		if (was_not_empty):
 			Sfx.play(&"trash")
 		clear()
 		contents_changed.emit()
@@ -278,16 +278,35 @@ func status_text() -> String:
 	var blocker_states_parts: PackedStringArray = []
 	if needs_stir:
 		blocker_states_parts.append("Needs stirring")
+	if order.sugar < sugar:
+		blocker_states_parts.append("Too sweet")
 	if tea_bitter:
 		blocker_states_parts.append("Too bitter")
+	if not order.milk_splash and 0 < milk_splashes:
+		blocker_states_parts.append("Too milky")
+	if not drink_type_matches_order() and get_current_route() != "none":
+		blocker_states_parts.append("Wrong drink")
 	lines.append(", ".join(blocker_states_parts))
+
+	var passer_status := ""
+	if leave_pos != null:
+		passer_status = "Good job!"
+	elif matches_order():
+		if platform and platform.is_customer_slot:
+			passer_status = "Waiting for pickup..."
+		else:
+			passer_status = "Ready to serve"
+	lines.append(passer_status)
 
 	return "\n".join(lines)
 
-func matches_order() -> bool:
-	if not (get_current_route() == order.drink or (
+func drink_type_matches_order() -> bool:
+	return get_current_route() == order.drink or (
 		order.drink == "water" and get_current_route() == "none"
-	)):
+	)
+
+func matches_order() -> bool:
+	if not drink_type_matches_order():
 		return false
 	if filled == "none" or needs_stir or has_teabag or tea_bitter:
 		return false
