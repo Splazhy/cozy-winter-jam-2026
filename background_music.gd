@@ -8,6 +8,19 @@ const VOLUME_TARGET_MAP: Dictionary[Stage, Array] = {
 	Stage.JOLLY: [1.0, 0.8, 0.5],
 }
 
+@export var warm_at := 3
+@export var jolly_at := 6
+
+func on_customer_picked_up(total: int) -> void:
+	var new_stage := Stage.BASE
+	if total >= jolly_at:
+		new_stage = Stage.JOLLY
+	elif total >= warm_at:
+		new_stage = Stage.WARM
+
+	if new_stage != music_stage:
+		music_stage = new_stage
+
 @export var music_stage := Stage.BASE:
 	set(value):
 		music_stage = value
