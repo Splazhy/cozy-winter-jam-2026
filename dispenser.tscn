@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cg5klt5x54ftn"]
+
+[ext_resource type="Script" uid="uid://daokqe1x20tig" path="res://dispenser.gd" id="1_vpnk2"]
+[ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="2_u2305"]
+[ext_resource type="PackedScene" uid="uid://ddi78ey7n16i" path="res://mug_platform.tscn" id="3_xn2iu"]
+[ext_resource type="Script" uid="uid://wyepifx1rvoy" path="res://draggable.gd" id="4_kdlt2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eg718"]
+size = Vector2(82, 24)
+
+[node name="Dispenser" type="Node2D" unique_id=1750001182]
+script = ExtResource("1_vpnk2")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=2066257116]
+position = Vector2(0, -149)
+texture = ExtResource("2_u2305")
+
+[node name="MugPlatform" parent="." unique_id=1438665967 instance=ExtResource("3_xn2iu")]
+
+[node name="Stream" type="Sprite2D" parent="." unique_id=1678986592]
+visible = false
+position = Vector2(0, -55)
+scale = Vector2(0.1875, 0.9375)
+texture = ExtResource("2_u2305")
+
+[node name="Spigot" type="Area2D" parent="." unique_id=111297807]
+z_index = 2
+position = Vector2(0, -116)
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spigot" unique_id=931656418]
+shape = SubResource("RectangleShape2D_eg718")
+
+[node name="Sprite2D" type="Sprite2D" parent="Spigot" unique_id=1296522758]
+scale = Vector2(0.64062494, 0.18749999)
+texture = ExtResource("2_u2305")
+
+[node name="Draggable" type="Node" parent="Spigot" unique_id=961271452]
+script = ExtResource("4_kdlt2")
+metadata/_custom_type_script = "uid://wyepifx1rvoy"

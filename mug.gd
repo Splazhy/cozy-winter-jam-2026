@@ -36,3 +36,7 @@ func _on_drag_ended():
 		if platform:
 			platform.remove()
 		best_platform.place(self)
+
+func accept(ingredient: StringName) -> bool:
+	print("accepted ingredient:", ingredient)
+	return false

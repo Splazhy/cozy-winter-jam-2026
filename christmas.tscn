@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b7klhqd4t58la" path="res://base.gd" id="1_vqafd"]
 [ext_resource type="PackedScene" uid="uid://1emxa560vf2k" path="res://mug.tscn" id="2_fwo8h"]
+[ext_resource type="PackedScene" uid="uid://cg5klt5x54ftn" path="res://dispenser.tscn" id="4_fwo8h"]
 [ext_resource type="PackedScene" uid="uid://co3x3114mn2os" path="res://ingredient_source.tscn" id="5_tkox0"]
 [ext_resource type="PackedScene" uid="uid://ddi78ey7n16i" path="res://mug_platform.tscn" id="6_fwo8h"]
 [ext_resource type="Script" uid="uid://dhtodsen22v17" path="res://cust_manager.gd" id="7_4io08"]
@@ -21,7 +22,7 @@ held_items_container = NodePath("../HeldItems")
 
 [node name="IngredientSource3" parent="." unique_id=684295428 node_paths=PackedStringArray("held_items_container") instance=ExtResource("5_tkox0")]
 position = Vector2(287, 198)
-ingredient = &"milk"
+ingredient = &"teabag"
 held_items_container = NodePath("../HeldItems")
 
 [node name="MugPlatform" parent="." unique_id=1438665967 instance=ExtResource("6_fwo8h")]
@@ -37,7 +38,16 @@ position = Vector2(378, 910)
 [node name="MugPlatform3" parent="." unique_id=402447073 instance=ExtResource("6_fwo8h")]
 position = Vector2(479, 910)
 
+[node name="Dispenser" parent="." unique_id=1750001182 instance=ExtResource("4_fwo8h")]
+position = Vector2(63, 688)
+ingredient = &"water"
+
+[node name="Dispenser2" parent="." unique_id=1057997630 instance=ExtResource("4_fwo8h")]
+position = Vector2(198, 688)
+ingredient = &"milk"
+
 [node name="Mugs" type="Node2D" parent="." unique_id=771885564]
+z_index = 1
 
 [node name="HeldItems" type="Node2D" parent="." unique_id=490209987]
 
