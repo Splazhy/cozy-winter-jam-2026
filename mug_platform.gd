@@ -14,7 +14,6 @@ func place(mug: Mug) -> bool:
 		occupant = mug
 		mug.platform = self
 		occupant.tree_exiting.connect(_on_mug_tree_exiting)
-		Sfx.play("place")
 		mug_placed.emit(mug)
 		return true
 	elif occupant == mug:

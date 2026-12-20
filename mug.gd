@@ -131,6 +131,7 @@ func _process(delta: float) -> void:
 
 
 func _on_drag_ended():
+	Sfx.play("place")
 	var best_platform: MugPlatform = null
 	for v in get_overlapping_areas():
 		if v is MugPlatform:
