@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://b5h5ky3dmlli2" path="res://milk_dispenser.png" id="6_y3cke"]
 [ext_resource type="Script" uid="uid://dhtodsen22v17" path="res://cust_manager.gd" id="7_4io08"]
 [ext_resource type="Script" uid="uid://gk7bq4mjgmdi" path="res://screen_text.gd" id="7_eh88d"]
+[ext_resource type="Texture2D" uid="uid://1p8aro628iyc" path="res://dispose.png" id="8_xvkbk"]
 [ext_resource type="Texture2D" uid="uid://bya8us0727jhs" path="res://water_stream.png" id="10_4xup4"]
 [ext_resource type="Texture2D" uid="uid://4hmcvnhja0n2" path="res://milk_stream.png" id="11_xoxr7"]
 [ext_resource type="Texture2D" uid="uid://cj0s3px0s3cyu" path="res://big_ass_screen.png" id="13_77t6c"]
@@ -38,6 +39,9 @@ size = Vector2(40, 47)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ascyp"]
 resource_local_to_scene = true
 size = Vector2(16, 103)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4xup4"]
+size = Vector2(95, 27)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6b8bt"]
 shader = ExtResource("15_6b8bt")
@@ -123,6 +127,23 @@ position = Vector2(259, 638)
 [node name="MugPlatform3" parent="." unique_id=402447073 instance=ExtResource("6_fwo8h")]
 position = Vector2(360, 638)
 
+[node name="Disposal" type="Area2D" parent="." unique_id=594393121 groups=["drain"]]
+position = Vector2(86, 883)
+collision_layer = 8
+collision_mask = 0
+input_pickable = false
+monitoring = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Disposal" unique_id=939081290]
+texture = ExtResource("8_xvkbk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Disposal" unique_id=312925697]
+position = Vector2(0, -26)
+shape = SubResource("RectangleShape2D_4xup4")
+
+[node name="Marker2D" type="Marker2D" parent="Disposal" unique_id=396402104]
+position = Vector2(-23, -28)
+
 [node name="WaterDispenser" parent="." unique_id=1750001182 instance=ExtResource("4_fwo8h")]
 position = Vector2(54, 502)
 ingredient = &"water"
@@ -156,7 +177,7 @@ position = Vector2(-0.5, -116)
 [node name="Mugs" type="Node2D" parent="." unique_id=771885564]
 z_index = 1
 
-[node name="HeldItems" type="Node2D" parent="." unique_id=490209987]
+[node name="HeldItems" type="Node2D" parent="." unique_id=490209987 groups=["held_items"]]
 
 [node name="CustManager" type="Node" parent="." unique_id=1295455738 node_paths=PackedStringArray("mugs_container", "cust_slot")]
 script = ExtResource("7_4io08")

@@ -6,12 +6,18 @@
 [ext_resource type="Script" uid="uid://3g3v6odeitmx" path="res://mug_opening.gd" id="3_q1wmn"]
 [ext_resource type="Script" uid="uid://wyepifx1rvoy" path="res://draggable.gd" id="4_5yajl"]
 [ext_resource type="Texture2D" uid="uid://drgwfuq3isc05" path="res://straw.png" id="4_q1wmn"]
+[ext_resource type="Texture2D" uid="uid://drh31bdydybqy" path="res://tea_in_mug.png" id="6_5yajl"]
+[ext_resource type="Script" uid="uid://bndiqy1m4ej4r" path="res://teabag.gd" id="6_ukodm"]
+[ext_resource type="PackedScene" uid="uid://diyybxrjw1yy1" path="res://held_ingredient.tscn" id="7_rbfcg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bbx12"]
 size = Vector2(84, 78)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rbfcg"]
 size = Vector2(20, 48.166603)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ukodm"]
+size = Vector2(29, 34)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q1wmn"]
 content_margin_left = 2.0
@@ -65,6 +71,8 @@ z_index = 1
 rotation = -0.36651915
 collision_layer = 32
 collision_mask = 0
+monitoring = false
+monitorable = false
 script = ExtResource("3_5yajl")
 mug = NodePath("../..")
 enabled = false
@@ -84,6 +92,32 @@ debug_color = Color(0.8601975, 0.36269084, 9.62615e-07, 0.41960785)
 script = ExtResource("4_5yajl")
 hover_cursor = 10
 dragging_cursor = 10
+metadata/_custom_type_script = "uid://wyepifx1rvoy"
+
+[node name="Teabag" type="Area2D" parent="Visuals" unique_id=545929833 node_paths=PackedStringArray("mug")]
+unique_name_in_owner = true
+z_index = 1
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("6_ukodm")
+mug = NodePath("../..")
+item_scene = ExtResource("7_rbfcg")
+enabled = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals/Teabag" unique_id=160083891]
+position = Vector2(27.5, -37)
+texture = ExtResource("6_5yajl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visuals/Teabag" unique_id=220413952]
+position = Vector2(27.5, -28)
+shape = SubResource("RectangleShape2D_ukodm")
+debug_color = Color(0.70196074, 0.34643558, 0, 0.41960785)
+
+[node name="Draggable" type="Node" parent="Visuals/Teabag" unique_id=692847295]
+script = ExtResource("4_5yajl")
+hover_cursor = 9
 metadata/_custom_type_script = "uid://wyepifx1rvoy"
 
 [node name="ProgressBar" type="ProgressBar" parent="Visuals" unique_id=1620787568]

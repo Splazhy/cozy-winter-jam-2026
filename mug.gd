@@ -7,6 +7,7 @@ static var last_hovered: Mug = null
 @onready var visuals: Node2D = $Visuals
 @onready var sprite: MugSprite = %MugSprite
 @onready var straw: Straw = %Straw
+@onready var teabag: Teabag = %Teabag
 @onready var progressbar: ProgressBar = %ProgressBar
 
 const TEA_STEEP_MIN_TIME := 4.0
@@ -28,7 +29,10 @@ var has_stirstraw := false:
 		has_stirstraw = value
 		straw.enabled = value
 
-var has_teabag := false
+var has_teabag := false:
+	set(value):
+		has_teabag = value
+		teabag.enabled = value
 var tea_steeped := false
 var tea_bitter := false # requires tea_steeped == true
 var tea_steep_time := 0.0
@@ -68,12 +72,14 @@ func _ready() -> void:
 	draggable.drag_started.connect(func():
 		sprite.adjust_z_order(false)
 		straw.adjust_z_order(false)
+		teabag.adjust_z_order(false)
 		)
 	draggable.drag_ended.connect(func():
 		sprite.adjust_z_order(true)
 		straw.adjust_z_order(true)
+		teabag.adjust_z_order(true)
 		)
-	draggable.drag_started.connect(func(): 
+	draggable.drag_started.connect(func():
 		Sfx.play("grab", -4)
 		)
 	mouse_entered.connect(func(): Mug.last_hovered = self)
@@ -125,14 +131,26 @@ func _process(delta: float) -> void:
 	
 	var diff = global_position - last_gpos
 
+	var vis_t_rot = 0.0
+	var vis_t_off = Vector2.ZERO
+	var drop_target = _pick_drop_target()
+	if drop_target != null and drop_target.is_in_group("drain"):
+		vis_t_rot = deg_to_rad(-60.0)
+		# vis_t_off = Vector2(45, 10)
+		var pivot = - draggable.grab_offset
+		vis_t_off = pivot - pivot.rotated(vis_t_rot)
+
+	visuals.rotation = lerp(vis_t_rot, visuals.rotation, pow(0.0000001, delta))
+
 	var lerp_pow_base = 0.0000001 if not leave_pos else 0.0001
 	visuals.global_position = visuals.global_position - diff
-	visuals.global_position = lerp(global_position, visuals.global_position, pow(lerp_pow_base, delta))
+	visuals.global_position = lerp(global_position + vis_t_off, visuals.global_position, pow(lerp_pow_base, delta))
 
 
-func _on_drag_ended():
-	Sfx.play("place")
+func _pick_drop_target() -> Area2D:
 	var best_platform: MugPlatform = null
+	var drain: Area2D = null
+
 	for v in get_overlapping_areas():
 		if v is MugPlatform:
 			if v.can_accept(self):
@@ -141,11 +159,34 @@ func _on_drag_ended():
 						best_platform = v
 				else:
 					best_platform = v
+		elif v.is_in_group("drain"):
+			drain = v
+
+	if best_platform and drain:
+		if drain.global_position.distance_squared_to(global_position) < best_platform.global_position.distance_squared_to(global_position):
+			best_platform = null
+		else:
+			drain = null
+	
+	if best_platform:
+		return best_platform
+	return drain
+
+func _on_drag_ended():
+	Sfx.play("place")
+	var drop_target = _pick_drop_target()
+	if drop_target == null: return
+	var best_platform: MugPlatform = drop_target if drop_target is MugPlatform else null
+	var drain: Area2D = drop_target if drop_target.is_in_group("drain") else null
 
 	if best_platform:
 		if platform:
 			platform.remove()
 		best_platform.place(self)
+	
+	if drain:
+		clear()
+		contents_changed.emit()
 
 func get_current_route() -> StringName:
 	if has_cocoa:
@@ -379,6 +420,15 @@ func stir() -> bool:
 	if get_current_route() == "cocoa":
 		sprite.liquid = MugSprite.LiquidType.COCOA
 	needs_stir = false
+	contents_changed.emit()
+	return true
+
+func can_remove_teabag() -> bool:
+	return has_teabag and tea_steeped
+func remove_teabag() -> bool:
+	if not can_remove_teabag():
+		return false
+	has_teabag = false
 	contents_changed.emit()
 	return true
 
