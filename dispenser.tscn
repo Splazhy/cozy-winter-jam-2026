@@ -4,9 +4,37 @@
 [ext_resource type="Texture2D" uid="uid://bna7j5kfnsh4k" path="res://icon.svg" id="2_u2305"]
 [ext_resource type="PackedScene" uid="uid://ddi78ey7n16i" path="res://mug_platform.tscn" id="3_xn2iu"]
 [ext_resource type="Script" uid="uid://wyepifx1rvoy" path="res://draggable.gd" id="4_kdlt2"]
+[ext_resource type="Texture2D" uid="uid://bn7jcpm7wjb47" path="res://spigot.png" id="4_u2305"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eg718"]
-size = Vector2(82, 24)
+size = Vector2(32, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2305"]
+atlas = ExtResource("4_u2305")
+region = Rect2(0, 0, 34, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xn2iu"]
+atlas = ExtResource("4_u2305")
+region = Rect2(34, 0, 34, 53)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kdlt2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u2305")
+}],
+"loop": 1,
+"name": &"close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xn2iu")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}]
 
 [node name="Dispenser" type="Node2D" unique_id=1750001182]
 script = ExtResource("1_vpnk2")
@@ -33,12 +61,13 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spigot" unique_id=931656418]
 shape = SubResource("RectangleShape2D_eg718")
 
-[node name="Sprite2D" type="Sprite2D" parent="Spigot" unique_id=1296522758]
-scale = Vector2(0.64062494, 0.18749999)
-texture = ExtResource("2_u2305")
+[node name="SpigotSprite" type="AnimatedSprite2D" parent="Spigot" unique_id=1463635993]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_kdlt2")
+animation = &"close"
 
 [node name="Draggable" type="Node" parent="Spigot" unique_id=961271452]
 script = ExtResource("4_kdlt2")
-hover_cursor = 2
-dragging_cursor = 2
+hover_cursor = 8
+dragging_cursor = 8
 metadata/_custom_type_script = "uid://wyepifx1rvoy"

@@ -5,10 +5,12 @@ class_name Dispenser extends Node2D
 @onready var stream_original_scale: Vector2 = stream.scale
 @onready var mug_platform: MugPlatform = $MugPlatform
 @onready var spigot_grabbable: Draggable = $Spigot/Draggable
+@onready var spigot_sprite: AnimatedSprite2D = %SpigotSprite
 var dispensing_to: Mug = null
 var running := false
 
 func _ready() -> void:
+	spigot_sprite.play("close")
 	spigot_grabbable.drag_started.connect(dispense)
 	mug_platform.mug_placed.connect(func(mug: Mug):
 		_update_cursor()
@@ -39,6 +41,7 @@ func dispense():
 		dispensing_to = mug_platform.occupant
 		stream.visible = true
 		stream.scale.x = fill_strength * stream_original_scale.x
+		spigot_sprite.play("open")
 		_update_cursor()
 		await dispensing_to.fill_finished
 		end_dispensing()
@@ -46,6 +49,7 @@ func dispense():
 
 func end_dispensing():
 	if dispensing_to:
+		spigot_sprite.play("close")
 		dispensing_to.accept(ingredient)
 		dispensing_to = null
 		stream.visible = false

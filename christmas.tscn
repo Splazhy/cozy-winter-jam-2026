@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://b7klhqd4t58la" path="res://base.gd" id="1_vqafd"]
 [ext_resource type="PackedScene" uid="uid://1emxa560vf2k" path="res://mug.tscn" id="2_fwo8h"]
 [ext_resource type="PackedScene" uid="uid://cg5klt5x54ftn" path="res://dispenser.tscn" id="4_fwo8h"]
+[ext_resource type="Texture2D" uid="uid://b2ns8mqxduc0a" path="res://water_dispenser.png" id="5_eg718"]
 [ext_resource type="PackedScene" uid="uid://co3x3114mn2os" path="res://ingredient_source.tscn" id="5_tkox0"]
 [ext_resource type="PackedScene" uid="uid://ddi78ey7n16i" path="res://mug_platform.tscn" id="6_fwo8h"]
+[ext_resource type="Texture2D" uid="uid://b5h5ky3dmlli2" path="res://milk_dispenser.png" id="6_y3cke"]
 [ext_resource type="Script" uid="uid://dhtodsen22v17" path="res://cust_manager.gd" id="7_4io08"]
 [ext_resource type="Script" uid="uid://gk7bq4mjgmdi" path="res://screen_text.gd" id="7_eh88d"]
 
@@ -44,13 +46,21 @@ position = Vector2(378, 910)
 [node name="MugPlatform3" parent="." unique_id=402447073 instance=ExtResource("6_fwo8h")]
 position = Vector2(479, 910)
 
-[node name="Dispenser" parent="." unique_id=1750001182 instance=ExtResource("4_fwo8h")]
+[node name="WaterDispenser" parent="." unique_id=1750001182 instance=ExtResource("4_fwo8h")]
 position = Vector2(63, 688)
 ingredient = &"water"
 
-[node name="Dispenser2" parent="." unique_id=1057997630 instance=ExtResource("4_fwo8h")]
+[node name="Body" parent="WaterDispenser" index="0" unique_id=2066257116]
+texture = ExtResource("5_eg718")
+offset = Vector2(0, -24)
+
+[node name="MilkDispenser" parent="." unique_id=1057997630 instance=ExtResource("4_fwo8h")]
 position = Vector2(198, 688)
 ingredient = &"milk"
+
+[node name="Body" parent="MilkDispenser" index="0" unique_id=2066257116]
+texture = ExtResource("6_y3cke")
+offset = Vector2(0, -7.5)
 
 [node name="Mugs" type="Node2D" parent="." unique_id=771885564]
 z_index = 1
@@ -72,6 +82,9 @@ offset_top = 368.0
 offset_right = 331.0
 offset_bottom = 391.0
 script = ExtResource("7_eh88d")
+
+[editable path="WaterDispenser"]
+[editable path="MilkDispenser"]
 
 [node name="DevLabels" type="Node2D" parent="." unique_id=969278903]
 
