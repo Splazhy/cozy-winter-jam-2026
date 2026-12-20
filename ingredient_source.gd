@@ -13,7 +13,8 @@ extends Area2D
 func _ready() -> void:
 	input_event.connect(_on_input_event)
 	sprite.texture = texture
-	collision_shape.shape.size = sprite.get_rect().size * sprite.scale
+
+	collision_shape.shape.size = sprite.get_rect().size * sprite.scale + Vector2(30, 30)
 
 func _on_input_event(viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:
