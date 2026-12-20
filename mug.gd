@@ -291,6 +291,7 @@ func accept(ingredient: StringName) -> bool:
 		needs_stir = true
 
 	print_mug_state()
+	contents_changed.emit()
 	return true
 
 func leave(to: Vector2):
