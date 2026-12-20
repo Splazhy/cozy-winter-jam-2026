@@ -10,8 +10,8 @@ static var last_hovered: Mug = null
 @onready var teabag: Teabag = %Teabag
 @onready var progressbar: ProgressBar = %ProgressBar
 
-const TEA_STEEP_MIN_TIME := 4.0
-const TEA_STEEP_MAX_TIME := 10.0
+const TEA_STEEP_MIN_TIME := 20.0
+const TEA_STEEP_MAX_TIME := 30.0
 
 var platform: MugPlatform
 var order: Order
@@ -108,7 +108,7 @@ func _update_progress_bar():
 
 
 func _is_steeping_tea() -> bool:
-	return has_teabag and filled == "water" and filling == "none" and not tea_bitter
+	return has_teabag and filled == "water" and (filling == "none" or filling == "milk") and not tea_bitter
 
 func _process(delta: float) -> void:
 	if _is_steeping_tea():
