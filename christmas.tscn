@@ -69,6 +69,7 @@ stream_2/volume = -60.0
 script = ExtResource("1_vqafd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2147145628]
+z_index = -999
 position = Vector2(270.02106, 480.0223)
 rotation = -1.5707964
 scale = Vector2(3.7499785, 540.00446)
