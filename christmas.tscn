@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://b5h5ky3dmlli2" path="res://milk_dispenser.png" id="6_y3cke"]
 [ext_resource type="Script" uid="uid://dhtodsen22v17" path="res://cust_manager.gd" id="7_4io08"]
 [ext_resource type="Script" uid="uid://gk7bq4mjgmdi" path="res://screen_text.gd" id="7_eh88d"]
-[ext_resource type="Texture2D" uid="uid://gl5oary4p5bn" path="res://water_dispose.png" id="8_xoxr7"]
+[ext_resource type="Texture2D" uid="uid://1p8aro628iyc" path="res://dispose.png" id="8_xvkbk"]
 [ext_resource type="Texture2D" uid="uid://bya8us0727jhs" path="res://water_stream.png" id="10_4xup4"]
 [ext_resource type="Texture2D" uid="uid://4hmcvnhja0n2" path="res://milk_stream.png" id="11_xoxr7"]
 [ext_resource type="Texture2D" uid="uid://cj0s3px0s3cyu" path="res://big_ass_screen.png" id="13_77t6c"]
@@ -23,9 +23,6 @@
 [ext_resource type="AudioStream" uid="uid://cfplwd41kvjqr" path="res://music_warm.ogg" id="15_myp84"]
 [ext_resource type="AudioStream" uid="uid://8ep0n7ihqoru" path="res://music_jolly.ogg" id="16_lpqwb"]
 [ext_resource type="Script" uid="uid://661oodgh12wo" path="res://background_music.gd" id="17_fd3k8"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4xup4"]
-size = Vector2(95, 27)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h5tw4"]
 resource_local_to_scene = true
@@ -42,6 +39,9 @@ size = Vector2(40, 47)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ascyp"]
 resource_local_to_scene = true
 size = Vector2(16, 103)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4xup4"]
+size = Vector2(95, 27)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6b8bt"]
 shader = ExtResource("15_6b8bt")
@@ -129,7 +129,7 @@ input_pickable = false
 monitoring = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Disposal" unique_id=939081290]
-texture = ExtResource("8_xoxr7")
+texture = ExtResource("8_xvkbk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Disposal" unique_id=312925697]
 position = Vector2(0, -26)
