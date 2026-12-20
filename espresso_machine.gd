@@ -40,6 +40,7 @@ func _start_pull():
 	clear()
 	pulling = true
 	mug_platform.occupant.draggable.enabled = false
+	_update_cursor()
 
 func _finish_pull():
 	if not pulling:
@@ -48,14 +49,17 @@ func _finish_pull():
 	var mug: Mug = mug_platform.occupant
 	if good_time <= 0.0:
 		mug.draggable.enabled = true
+		_update_cursor()
 		return
 	mug.coffee_bad = not (good_duration_min <= good_time and good_time <= good_duration_max)
 	mug.start_pour("coffee")
 	pouring = true
 	stream.visible = true
+	_update_cursor()
 	await mug.fill_finished
 	pouring = false
 	stream.visible = false
+	_update_cursor()
 	mug.accept("coffee")
 
 # Called when the node enters the scene tree for the first time.
@@ -70,6 +74,16 @@ func _ready() -> void:
 	good_time_gauge.modulate.a = 0.0
 
 	handle_dragger.drag_started.connect(_start_pull)
+
+	mug_platform.mug_placed.connect(func(mug: Mug):
+		_update_cursor()
+		mug.contents_changed.connect(_update_cursor)
+	)
+	mug_platform.mug_removed.connect(func(mug: Mug):
+		_update_cursor()
+		mug.contents_changed.disconnect(_update_cursor)
+	)
+	_update_cursor()
 
 func lerp_handle_back(delta: float):
 	handle.position.y = lerpf(top_y, handle.position.y, pow(0.000001, delta))
@@ -111,3 +125,16 @@ func _process(delta: float) -> void:
 		lerp_handle_back(delta)
 
 	lerp_gauge_opacities(delta)
+
+func _update_cursor():
+	handle_dragger.enabled = mug_platform.occupant != null
+	var cursor: Input.CursorShape
+	if pouring:
+		cursor = Input.CURSOR_BUSY
+	elif pulling or _can_pull():
+		cursor = Input.CURSOR_VSIZE
+	else:
+		cursor = Input.CURSOR_FORBIDDEN
+	
+	handle_dragger.hover_cursor = cursor
+	handle_dragger.dragging_cursor = cursor
