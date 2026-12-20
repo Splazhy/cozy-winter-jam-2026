@@ -238,7 +238,12 @@ func print_mug_state():
 func status_text() -> String:
 	var lines: PackedStringArray = []
 
-	var order_text: String = "Order #" + str(order.id) + ": " + order.drink
+	var order_text: String = "Order #" + str(order.id) + ": "
+	if order.drink == "cocoa":
+		order_text += "hot choco"
+	else:
+		order_text += order.drink
+
 	if order.drink != "water":
 		order_text += ", "
 		order_text += str(order.sugar) if order.sugar else "no"
@@ -252,7 +257,7 @@ func status_text() -> String:
 	if filled != "none":
 		if filled == "water":
 			if has_cocoa:
-				mug_text_parts.append("cocoa")
+				mug_text_parts.append("hot choco")
 			elif tea_steeped:
 				mug_text_parts.append("tea")
 			else:
