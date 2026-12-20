@@ -31,6 +31,9 @@ func _update_cursor():
 	if mug_platform.occupant and not dispensing_to and mug_platform.occupant.can_accept(ingredient):
 		spigot_grabbable.hover_cursor = Input.CURSOR_POINTING_HAND
 		spigot_grabbable.dragging_cursor = Input.CURSOR_POINTING_HAND
+	elif dispensing_to:
+		spigot_grabbable.hover_cursor = Input.CURSOR_BUSY
+		spigot_grabbable.dragging_cursor = Input.CURSOR_BUSY
 	else:
 		spigot_grabbable.hover_cursor = Input.CURSOR_FORBIDDEN
 		spigot_grabbable.dragging_cursor = Input.CURSOR_FORBIDDEN
@@ -53,3 +56,4 @@ func end_dispensing():
 		dispensing_to.accept(ingredient)
 		dispensing_to = null
 		stream.visible = false
+		_update_cursor()

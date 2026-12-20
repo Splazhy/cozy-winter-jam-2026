@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://dhtodsen22v17" path="res://cust_manager.gd" id="7_4io08"]
 [ext_resource type="Script" uid="uid://gk7bq4mjgmdi" path="res://screen_text.gd" id="7_eh88d"]
 [ext_resource type="Texture2D" uid="uid://cj0s3px0s3cyu" path="res://big_ass_screen.png" id="13_77t6c"]
+[ext_resource type="AudioStream" uid="uid://cxnsqw2rlqr77" path="res://music_base.ogg" id="14_6b8bt"]
 [ext_resource type="Shader" uid="uid://djrbfk6jq236p" path="res://texture_scroll.gdshader" id="15_6b8bt"]
 [ext_resource type="Texture2D" uid="uid://cxr3jvm5xb4y6" path="res://screen_filter.png" id="15_dijyg"]
 
@@ -171,6 +172,11 @@ offset_top = 106.0
 offset_right = 464.0
 offset_bottom = 129.0
 text = "stirstraw"
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1222145763]
+stream = ExtResource("14_6b8bt")
+autoplay = true
+bus = &"Music"
 
 [editable path="WaterDispenser"]
 [editable path="MilkDispenser"]
