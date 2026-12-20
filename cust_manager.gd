@@ -55,7 +55,8 @@ func request_mug() -> bool:
 	next_order_number += 1
 	mugs_container.add_child(mug)
 	mug.global_position = customer_mug_pos.global_position
-	assert(cust_slot.place(mug))
+	var place_res = cust_slot.place(mug)
+	assert(place_res)
 
 	return true
 
